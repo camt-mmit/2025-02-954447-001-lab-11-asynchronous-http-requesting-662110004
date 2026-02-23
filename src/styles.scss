@@ -1,1 +1,577 @@
 /* You can add global styles to this file, and also import other style files */
+@use './scss/common';
+@use './scss/material';
+
+.material-symbols-outlined {
+  font-variation-settings: var(--app-icon-variation);
+}
+
+:root {
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  --light-primary-one: #7b61ff;
+  --light-primary-two: #ff6fb5;
+  --light-accent-one: #e6e0ff;
+  --light-accent-two: #ffe0ef;
+  --light-main-bg-clr: #f9f9f9;
+  --light-sect-bg-clr: #f8f7ff;
+  --light-pri-text: #150b21;
+  --light-sec-text: #6b6685;
+  --light-highlight: #4cd7a5;
+
+  --dark-primary-one: #9f8cff;
+  --dark-primary-two: #ff85c1;
+  --dark-accent-one: #2a244d;
+  --dark-accent-two: #402034;
+  --dark-main-bg-clr: #150b21;
+  --dark-sect-bg-clr: #1a1630;
+  --dark-pri-text: #f9f9f9;
+  --dark-sec-text: #cfcbea;
+  --dark-highlight: #5be0b5;
+
+  --error: #ff6b6b;
+
+  --app-surface-clr: light-dark(#f9f9f9, #1f1b2e);
+  --app-on-surface-clr: light-dark(#150b21, #f9f9f9);
+
+  color-scheme: light dark;
+  color: var(--dark-pri-text);
+}
+
+body {
+  background-color: var(--app-surface-clr);
+  color: var(--app-on-surface-clr);
+  box-sizing: border-box;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--dark-primary-two);
+  }
+}
+
+/* Global styles for number inputs */
+input[type='number'] {
+  width: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--dark-accent-one);
+  background-color: transparent;
+  color: var(--app-on-surface-clr);
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1;
+  transition:
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    transform 0.08s ease;
+}
+
+input[type='number']:focus {
+  outline: none;
+  border-color: var(--dark-primary-one);
+  box-shadow: 0 0 0 4px rgba(159, 140, 255, 0.08);
+  background-color: var(--dark-accent-one);
+  transform: translateY(-1px);
+}
+
+.input-row input[type='number'] {
+  padding-right: 0.5rem;
+}
+
+input[type='number']::placeholder {
+  color: var(--dark-pri-text);
+}
+
+ul.nav-bar {
+  list-style: none;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+  li {
+    display: inline;
+    width: auto;
+    margin-right: 0.5rem;
+    list-style: none;
+    font-size: 1.65rem;
+    a {
+      width: auto;
+      text-decoration: none;
+      border: 2px solid var(--dark-primary-one);
+      border-radius: 5px;
+      padding: 0.5rem 0.85rem;
+      background-color: transparent;
+      color: var(--dark-primary-one);
+      font-weight: 600;
+
+      &:hover {
+        color: var(--dark-primary-two);
+        background-color: var(--dark-accent-two);
+        border-color: var(--dark-primary-two);
+      }
+    }
+    &.app-st-active {
+      a {
+        color: var(--dark-primary-two);
+        background-color: var(--dark-accent-two);
+        border-color: var(--dark-primary-two);
+      }
+    }
+  }
+}
+
+/* Google Material Symbols helper */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+button {
+  cursor: pointer;
+}
+
+// _page-navigation component styles
+// Compatible with your existing styles.scss design system
+
+._page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+  border: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  border-radius: 10px;
+  gap: 1rem;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+
+  // Info span (item count + page number)
+  > span {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+    line-height: 1.4;
+
+    b {
+      color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+      font-weight: 600;
+    }
+
+    // Loading / error status badges
+    b._status-loading {
+      color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      animation: _nav-pulse 1.4s ease-in-out infinite;
+    }
+
+    b._status-warning {
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    // Highlighted numbers
+    .app-cl-number {
+      color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // Navigation button list
+  ul.app-cmp-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+
+    li {
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+        background: transparent;
+        color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        text-decoration: none;
+
+        .material-symbols-outlined {
+          font-size: 1.1rem;
+          pointer-events: none;
+        }
+
+        // Active / hoverable state
+        &[href],
+        &[routerLink] {
+          &:hover {
+            color: light-dark(var(--light-primary-two), var(--dark-primary-two));
+            background: light-dark(var(--light-accent-two), var(--dark-accent-two));
+            border-color: light-dark(var(--light-primary-two), var(--dark-primary-two));
+            box-shadow: 0 3px 10px color-mix(in srgb, var(--dark-primary-two) 20%, transparent);
+          }
+        }
+
+        // Disabled state (no routerLink / href)
+        &:not([href]):not([routerLink]) {
+          opacity: 0.3;
+          cursor: not-allowed;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+}
+
+// Pulse animation for loading state
+@keyframes _nav-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+// Search form component styles
+// Compatible with your existing styles.scss design system
+
+form {
+  width: 100%;
+  margin-bottom: 10px;
+
+  ._search-fieldset {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    border-radius: 10px;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+    margin: 0;
+
+    // Focus-within: highlight the whole fieldset when input is active
+    &:focus-within {
+      border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-primary-one) 10%, transparent);
+    }
+
+    // Disabled state
+    &:disabled,
+    &[disabled] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    // Text input — borderless inside the fieldset
+    input[type='text'] {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      padding: 0.375rem 0;
+      caret-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+
+      &::placeholder {
+        color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+        opacity: 0.7;
+      }
+    }
+
+    // Clear button
+    button.app-cmp-button.app-cl-warn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+
+      .material-symbols-outlined {
+        font-size: 1.1rem;
+        pointer-events: none;
+      }
+
+      &:hover {
+        color: var(--error);
+        background: color-mix(in srgb, var(--error) 12%, transparent);
+      }
+    }
+  }
+}
+
+app-star-wars-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  > * {
+    width: 100%;
+    max-width: 800px;
+  }
+}
+
+// people-list component styles
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+._data-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+
+  li {
+    border-bottom: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    transition: background 0.15s ease;
+
+    &:first-child {
+      border-top: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    }
+
+    a {
+      display: block;
+      padding: 0.65rem 0.875rem;
+      text-decoration: none;
+      color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+      font-size: 0.9375rem;
+
+      &:hover {
+        color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      }
+    }
+
+    &:hover {
+      background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+    }
+
+    &:has(a.active) {
+      background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+    }
+  }
+}
+
+._empty-message {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+  font-size: 0.9375rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+// back-button / view-page navigation styles
+
+ul.app-cmp-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  li {
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.4rem 0.875rem 0.4rem 0.625rem;
+      border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+      border-radius: 8px;
+      background: transparent;
+      color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+
+      .material-symbols-outlined {
+        font-size: 1.1rem;
+      }
+
+      &:hover {
+        color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+        border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      }
+    }
+  }
+}
+
+// person-view / data-view component styles
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  margin: 0;
+}
+
+._data-view {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  margin: 0;
+  padding: 0.5rem 0;
+
+  dt,
+  dd {
+    padding: 0.6rem 0.875rem;
+    margin: 0;
+    border-bottom: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    display: flex;
+    align-items: flex-start;
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+
+  // Label column
+  dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+    align-items: center;
+  }
+
+  // Value column
+  dd {
+    font-size: 0.9375rem;
+    color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+    background: transparent;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    // Hover row highlight
+    &:hover {
+      background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+
+    }
+  }
+
+  // Row hover — highlight both dt and dd together
+  dt:has(+ dd:hover),
+  dd:hover {
+    background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+  }
+
+  // Links
+  a.app-cmp-link {
+    color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+    text-decoration: none;
+    font-weight: 500;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: light-dark(var(--light-primary-two), var(--dark-primary-two));
+      text-decoration: underline;
+      text-decoration-color: light-dark(var(--light-primary-two), var(--dark-primary-two));
+    }
+  }
+
+  // Lists inside dd (films etc.)
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+    }
+  }
+
+  // Status badges
+  ._status-loading {
+    color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+    background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    animation: _pulse 1.4s ease-in-out infinite;
+  }
+
+  ._status-warning {
+    color: var(--error);
+    background: color-mix(in srgb, var(--error) 12%, transparent);
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+}
+
+@keyframes _pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

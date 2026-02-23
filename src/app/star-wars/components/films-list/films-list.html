@@ -1,0 +1,11 @@
+@if (data().length > 0) {
+<ul class="_data-list">
+  @for (item of data(); track item.url) {
+  <li>
+    <a [routerLink]="item.url | extractId">{{ item.title }}</a>
+  </li>
+  }
+</ul>
+} @else {
+<p class="_empty-message">Not Found!!</p>
+}

@@ -1,0 +1,41 @@
+@use 'sass:string';
+
+@function appearance($FILL: 0, $wght: 400, $GRAD: 0, $opsz: 24) {
+  @return "'FILL' #{$FILL}, 'wght' #{$wght}, 'GRAD' #{$GRAD}, 'opsz' #{$opsz}";
+}
+
+@mixin set-symbol() {
+  @layer {
+    & {
+      --_icon-variantion: var(--app-icon-variation);
+    }
+  }
+
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+
+  -webkit-font-feature-settings: 'liga';
+  -moz-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: antialiased;
+  text-rendering: optimizeLegibility;
+
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
