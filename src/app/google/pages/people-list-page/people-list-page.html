@@ -1,0 +1,118 @@
+<!-- Template ของ PeopleListPage (Google Contacts) -->
+<!-- แสดง search input, รายชื่อ contacts พร้อมรูป email phone -->
+
+<header>
+  <nav>
+    <ul class="app-cmp-nav app-cl-filled _action-links">
+      <li>
+        <a routerLink="create">
+          <!-- navigate ไป /google/people/create -->
+          <i class="material-symbols-outlined">person_add</i>
+          <!-- Material Icon "person_add" = ไอคอนเพิ่มคน -->
+          Contact
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <form (submit)="$event.preventDefault()">
+    <!-- form ป้องกัน default submit (search เป็น client-side ไม่ต้อง navigate) -->
+    <fieldset class="_search-fieldset">
+      <input type="text"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+        placeholder="Search"
+        aria-label="Search" />
+      <!-- [value]="searchQuery()" bind แบบ one-way จาก signal -->
+      <!-- (input)="onSearch($event)" update signal เมื่อ user พิมพ์ -->
+      <!-- ใช้แบบนี้แทน formField เพราะ search เป็น client-side -->
+
+      <button type="button" class="app-cmp-button app-cl-warn" (click)="clearSearch()">
+        <i class="material-symbols-outlined">close</i>
+      </button>
+    </fieldset>
+  </form>
+</header>
+
+@if (resource.isLoading()) {
+  <!-- ขณะโหลด contacts จาก API -->
+  <p class="_status-container">
+    <b class="_status-loading">Loading</b>
+  </p>
+
+} @else if (resource.error(); as error) {
+  <!-- API error -->
+  <p class="_error-container">
+    <b class="_status-warning">{{ error.message }}</b>
+  </p>
+
+} @else if (filteredConnections(); as connections) {
+  <!-- ถ้ามี filtered contacts -->
+
+  @if (connections.length > 0) {
+    <ul class="_data-list">
+      @for (person of connections; track person.resourceName) {
+        <!-- วนลูปผ่าน filtered contacts -->
+        <!-- track person.resourceName: ใช้ unique resourceName เช่น "people/c1234" เป็น tracking key -->
+
+        <li class="_person-item">
+          <!-- แต่ละ contact item -->
+
+          <div class="_person-avatar">
+            <!-- ส่วนรูปโปรไฟล์ -->
+            @if (getPhoto(person); as photo) {
+              <img [src]="photo" alt="Profile photo" class="_avatar" />
+              <!-- แสดงรูปโปรไฟล์ Google -->
+            } @else {
+              <i class="material-symbols-outlined _avatar-placeholder">account_circle</i>
+              <!-- ไอคอน placeholder ถ้าไม่มีรูป -->
+            }
+          </div>
+
+          <div class="_person-info">
+            <!-- ส่วนข้อมูล contact -->
+            <strong class="_person-name">{{ getDisplayName(person) }}</strong>
+            <!-- ชื่อ contact -->
+
+            @if (person.emailAddresses && person.emailAddresses.length > 0) {
+              <!-- แสดง emails ถ้ามี -->
+              <div class="_field-group">
+                <span class="_field-label">Emails</span>
+                <ul class="_field-list">
+                  @for (email of person.emailAddresses; track email.value) {
+                    <li>
+                      <span class="_field-type">{{ email.formattedType || email.type || '' }}:</span>
+                      <!-- ประเภท email เช่น "Home:", "Work:" -->
+                      <span>{{ email.value }}</span>
+                      <!-- email address -->
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            @if (person.phoneNumbers && person.phoneNumbers.length > 0) {
+              <!-- แสดง phone numbers ถ้ามี -->
+              <div class="_field-group">
+                <span class="_field-label">Phones</span>
+                <ul class="_field-list">
+                  @for (phone of person.phoneNumbers; track phone.value) {
+                    <li>
+                      <span class="_field-type">{{ phone.formattedType || phone.type || '' }}:</span>
+                      <!-- ประเภท phone เช่น "Mobile:", "Work:" -->
+                      <span>{{ phone.value }}</span>
+                      <!-- phone number -->
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="_empty-message">Not Found!!</p>
+    <!-- ไม่พบ contact ที่ match กับ search -->
+  }
+}

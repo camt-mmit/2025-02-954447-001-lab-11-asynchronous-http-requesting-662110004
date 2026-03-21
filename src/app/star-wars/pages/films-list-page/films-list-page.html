@@ -1,9 +1,17 @@
+<!-- Template ของ FilmsListPage -->
+<!-- โครงสร้างเหมือน people-list-page.html แต่แสดงรายการ Films -->
+
 <header>
   <form (submit)="$event.preventDefault()" (submit)="onSearch()">
+    <!-- ป้องกัน default submit และเรียก onSearch() เพื่อ navigate พร้อม search param -->
+
     <fieldset [disabled]="form().disabled()" class="_search-fieldset">
+      <!-- disable ขณะ loading -->
       <input type="text" [formField]="form.search" placeholder="Search" aria-label="Search" />
+      <!-- ผูก input กับ form.search signal -->
 
       <button type="button" class="app-cmp-button app-cl-warn" (click)="clearSearch()">
+        <!-- ปุ่มล้าง search (สีแดง warning) -->
         <i class="material-symbols-outlined">close</i>
       </button>
     </fieldset>
@@ -12,26 +20,34 @@
   <nav class="_page-navigation">
     <span>
       @if (resource.hasValue()) {
-      <b>No. of items: </b><span class="app-cl-number">{{ resource.value().count | number }}</span>
+        <b>No. of items: </b><span class="app-cl-number">{{ resource.value().count | number }}</span>
+        <!-- แสดงจำนวน films ทั้งหมด format ด้วย comma -->
       } @else if (resource.error()) {
-      <b class="_status-warning">Error</b>
+        <b class="_status-warning">Error</b>
       } @else if (resource.isLoading()) {
-      <b class="_status-loading">Loading</b>
+        <b class="_status-loading">Loading</b>
       }
       <b> | Page: </b><span class="app-cl-number">{{ currentPage() | number }}</span>
     </span>
 
     <ul class="app-cmp-nav">
       <li>
+        <!-- ปุ่ม Previous: disabled ถ้าไม่มีหน้าก่อน, navigate โดย update page param -->
         <a [routerLink]="previousPage() ? [] : null"
-          [queryParams]="previousPage() === '1' ? { page: null } : { page: previousPage() }" queryParamsHandling="merge"
-          replaceUrl aria-label="Previous Page">
+          [queryParams]="previousPage() === '1' ? { page: null } : { page: previousPage() }"
+          queryParamsHandling="merge"
+          replaceUrl
+          aria-label="Previous Page">
           <i class="material-symbols-outlined">chevron_backward</i>
         </a>
       </li>
       <li>
-        <a [routerLink]="nextPage() ? [] : null" [queryParams]="{ page: nextPage() }" queryParamsHandling="merge"
-          replaceUrl aria-label="Next Page">
+        <!-- ปุ่ม Next: disabled ถ้าไม่มีหน้าถัดไป -->
+        <a [routerLink]="nextPage() ? [] : null"
+          [queryParams]="{ page: nextPage() }"
+          queryParamsHandling="merge"
+          replaceUrl
+          aria-label="Next Page">
           <i class="material-symbols-outlined">chevron_forward</i>
         </a>
       </li>
@@ -40,7 +56,11 @@
 </header>
 
 @if (resource.hasValue()) {
-<app-films-list [data]="resource.value().results" />
+  <!-- ส่ง films array ให้ FilmsList component แสดงผล -->
+  <app-films-list [data]="resource.value().results" />
 } @else if (resource.error(); as error) {
-<p class="_error-message">{{ error.message }}</p>
+  <p class="_error-message">{{ error.message }}</p>
 }
+
+
+

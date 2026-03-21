@@ -1,11 +1,28 @@
+<!-- Template ของ PeopleList component -->
+<!-- แสดงรายการชื่อบุคคล หรือข้อความ "Not Found" ถ้าไม่มีข้อมูล -->
+
 @if (data().length > 0) {
-<ul class="_data-list">
-  @for (item of data(); track item) {
-  <li>
-    <a [routerLink]="item.url | extractId">{{ item.name }}</a>
-  </li>
-  }
-</ul>
+  <!-- ตรวจสอบว่า array มี items อยู่ ถ้ามีค่อยแสดง list -->
+  <ul class="_data-list">
+    <!-- class "_data-list" กำหนด style ใน styles.scss เป็น list ไม่มี bullet พร้อม hover effect -->
+
+    @for (item of data(); track item) {
+      <!-- วนลูปผ่านทุก Person ใน data array -->
+      <!-- track item บอก Angular ใช้ object reference ในการ track changes (สำหรับ DOM recycling) -->
+      <li>
+        <a [routerLink]="item.url | extractId">
+          <!-- [routerLink] เป็น dynamic binding คำนวณ path จาก URL ของ person -->
+          <!-- item.url เช่น "https://swapi.dev/api/people/1/" -->
+          <!-- | extractId แปลงเป็น "1" (ID) -->
+          <!-- ดังนั้น link จะ navigate ไป "1" (relative = /star-wars/people/1) -->
+          {{ item.name }}
+          <!-- แสดงชื่อบุคคล เช่น "Luke Skywalker" -->
+        </a>
+      </li>
+    }
+  </ul>
 } @else {
-<p class="_empty-message">Not Found!!</p>
+  <!-- ถ้า array ว่างเปล่า (search ไม่พบ) แสดงข้อความแจ้ง -->
+  <p class="_empty-message">Not Found!!</p>
+  <!-- class "_empty-message" กำหนด style เป็น text กลางจอ ตัวเอียง สีจาง -->
 }

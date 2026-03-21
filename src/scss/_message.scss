@@ -1,26 +1,59 @@
+// ไฟล์นี้ประกาศ mixin สำหรับ "message" layout
+// ใช้แสดงข้อความ status เช่น loading, error, empty state
+// ไฟล์นี้เป็น partial (@use ในไฟล์อื่น)
+
 @use './common';
+// นำเข้า _common.scss เพื่อใช้ layout-block() mixin
 
 @mixin layout-message {
+  // mixin สำหรับ layout ของ message/status display
+  // ใช้กับ element ที่ต้องการแสดงข้อความ centered เช่น loading indicator
+
   @include common.layout-block();
+  // apply layout-block() จาก _common.scss:
+  //   - box-sizing: border-box
+  //   - display: block
+  //   - ล้าง margin, padding, border ทั้งหมด
+  //   - ครอบด้วย anonymous @layer เพื่อ specificity ต่ำ
 
   @layer {
+    // anonymous CSS layer สำหรับ message-specific properties
     & {
       --_column-gap: var(--app-column-gap);
+      // custom property ภายใน (--_: convention สำหรับ private property)
+      // รับค่าจาก --app-column-gap ที่ parent กำหนด
     }
   }
 
   display: flex;
+  // ใช้ flexbox layout สำหรับ center content
+
   flex-direction: row;
+  // วาง children (icon + text) แนวนอน
+
   align-items: center;
+  // center children ตามแนวตั้ง (cross axis)
+
   justify-content: center;
+  // center children ตามแนวนอน (main axis)
+
   column-gap: var(--_column-gap);
+  // ระยะห่างระหว่าง icon และ text ตาม --_column-gap
 
   font-size: xx-large;
+  // ขนาดตัวอักษรใหญ่มาก สำหรับข้อความ status ที่โดดเด่น
+
   font-weight: 600;
+  // น้ำหนักตัวอักษร semi-bold ให้ดูชัดเจน
 
   margin-top: 64px;
+  // margin บนสุด 64px ทำให้ข้อความไม่ชิดด้านบนของหน้า
+  // เหมาะสำหรับ "full page" empty/loading state
 
   & > i {
+    // ลูก <i> element (มักใช้กับ Material Icons)
+
     font-size: xx-large;
+    // icon ขนาดเท่ากับ text ให้ดูสมดุล
   }
 }

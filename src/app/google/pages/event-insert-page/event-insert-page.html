@@ -1,0 +1,42 @@
+<!-- Template ของ EventInsertPage -->
+<!-- form สำหรับสร้าง Calendar Event ใหม่ -->
+
+<form (submit)="$event.preventDefault()" (submit)="save()">
+  <!-- ป้องกัน default submit แล้วเรียก save() -->
+
+  <app-event-field-tree [fieldTree]="fieldTree">
+    <!-- EventFieldTree component แสดง form fields (summary, description, start, end) -->
+    <!-- [fieldTree] ส่ง form signal ให้ component -->
+
+    <!-- ng-content slot: เนื้อหาพิเศษที่ EventFieldTree แทรกให้ -->
+    <div class="_form-actions-bar">
+      <!-- Action bar: ปุ่ม Save และ Cancel -->
+
+      <button type="submit" class="app-cmp-button app-cl-filled">
+        <!-- type="submit" = trigger form submit (เรียก save()) -->
+        <i class="material-symbols-outlined">save</i>
+        Save
+      </button>
+
+      <button type="button" (click)="cancel()" class="app-cmp-button app-cl-warn">
+        <!-- type="button" = ไม่ submit form -->
+        <!-- (click)="cancel()" navigate กลับ (canDeactivate guard จะถาม ถ้า dirty) -->
+        <i class="material-symbols-outlined">cancel</i>
+        Cancel
+      </button>
+    </div>
+
+    @if (fieldTree().errors(); as errors) {
+      <!-- ถ้ามี form-level errors (จาก server หรือ validation) -->
+      @if (errors.length > 0) {
+        <ul role="list" class="_form-errors">
+          <!-- แสดงรายการ errors -->
+          @for (error of errors; track error) {
+            <li>{{ error.message ?? error.kind }}</li>
+            <!-- แสดง error message หรือ error kind ถ้าไม่มี message -->
+          }
+        </ul>
+      }
+    }
+  </app-event-field-tree>
+</form>

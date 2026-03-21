@@ -1,0 +1,13 @@
+<!-- Template ของ AuthorizationPage -->
+<!-- แสดง error message ถ้า OAuth flow ล้มเหลว -->
+<!-- ถ้า success page นี้จะ navigate ไปหน้าอื่นทันที (ไม่ค้างที่นี่) -->
+
+@if (errorMessage(); as errorMessage) {
+  <!-- ถ้ามี error message (ไม่ใช่ null) -->
+  <p>
+    <span class="_status-warning">{{ errorMessage }}</span>
+    <!-- แสดง error text สีแดง เช่น "access_denied: User denied access" -->
+    <!-- class "_status-warning" = สีแดง ตาม CSS variable --error -->
+  </p>
+}
+<!-- ถ้าไม่มี error = กำลัง exchange หรือ navigate ไปแล้ว ไม่มีอะไรแสดง -->

@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 1rem;
+  width: 100%;
+}
+
+p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+  animation: _pulse 1.4s ease-in-out infinite;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: linear-gradient(
+      130deg,
+      light-dark(var(--light-primary-one), var(--dark-primary-one)),
+      light-dark(var(--light-primary-two), var(--dark-primary-two))
+    );
+  }
+}
+
+@keyframes _pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

@@ -1,73 +1,92 @@
+<!-- Template ของ PlanetView component -->
+<!-- แสดงรายละเอียดดาวเคราะห์ในรูปแบบ definition list -->
+
 <hr />
+
 <dl class="_data-view">
+
   <dt>Name</dt>
   <dd>{{ data().name }}</dd>
+  <!-- ชื่อดาว เช่น "Tatooine" -->
 
   <dt>Diameter</dt>
   <dd>{{ data().diameter }} km</dd>
+  <!-- เส้นผ่าศูนย์กลาง (km) -->
 
   <dt>Rotation Period</dt>
   <dd>{{ data().rotation_period }} hr</dd>
+  <!-- ชั่วโมงที่ใช้หมุนรอบตัวเอง 1 รอบ -->
 
   <dt>Orbital Period</dt>
   <dd>{{ data().orbital_period }} days</dd>
+  <!-- วันที่ใช้โคจรรอบดาวฤกษ์ 1 รอบ -->
 
   <dt>Gravity</dt>
   <dd>{{ data().gravity }}</dd>
+  <!-- ความโน้มถ่วง (1 = เหมือนโลก) -->
 
   <dt>Population</dt>
   <dd>{{ data().population }}</dd>
+  <!-- ประชากร -->
 
   <dt>Climate</dt>
   <dd>{{ data().climate }}</dd>
+  <!-- สภาพอากาศ เช่น "arid", "temperate" -->
 
   <dt>Terrain</dt>
   <dd>{{ data().terrain }}</dd>
+  <!-- ภูมิประเทศ เช่น "desert", "grasslands" -->
 
   <dt>Surface Water</dt>
   <dd>{{ data().surface_water }} %</dd>
+  <!-- % พื้นผิวที่เป็นน้ำ -->
 
   <dt>Residents</dt>
   <dd>
     @if (residentsResource.hasValue()) {
-    @if (residentsResource.value().length > 0) {
-    <ul>
-      @for (person of residentsResource.value(); track person.url) {
-      <li>
-        <a [routerLink]="['people', person.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          person.name }}</a>
-      </li>
+      @if (residentsResource.value().length > 0) {
+        <ul>
+          @for (person of residentsResource.value(); track person.url) {
+            <!-- วนลูปผ่าน Person array (ผู้อาศัยบนดาว) -->
+            <li>
+              <a [routerLink]="['people', person.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+                {{ person.name }}
+                <!-- link ไปยัง person detail page -->
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <span>None</span>
       }
-    </ul>
-    } @else {
-    <span>None</span>
-    }
     } @else if (residentsResource.error(); as error) {
-    <span class="_status-warning">{{ error.message }}</span>
+      <span class="_status-warning">{{ error.message }}</span>
     } @else if (residentsResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
   <dt>Films</dt>
   <dd>
     @if (filmsResource.hasValue()) {
-    @if (filmsResource.value().length > 0) {
-    <ul>
-      @for (film of filmsResource.value(); track film.url) {
-      <li>
-        <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          film.title }}</a>
-      </li>
+      @if (filmsResource.value().length > 0) {
+        <ul>
+          @for (film of filmsResource.value(); track film.url) {
+            <!-- วนลูปผ่าน Film array (หนังที่ดาวนี้ปรากฏ) -->
+            <li>
+              <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+                {{ film.title }}
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <span>None</span>
       }
-    </ul>
-    } @else {
-    <span>None</span>
-    }
     } @else if (filmsResource.error(); as error) {
-    <span class="_status-warning">{{ error.message }}</span>
+      <span class="_status-warning">{{ error.message }}</span>
     } @else if (filmsResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
@@ -77,4 +96,5 @@
   <dt>Edited</dt>
   <dd>{{ data().edited | date }}</dd>
 </dl>
+
 <hr />

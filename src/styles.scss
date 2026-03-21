@@ -1,189 +1,417 @@
+/* ไฟล์นี้คือ Global Stylesheet หลักของ Angular Application */
+/* ทุก component จะได้รับ styles ในไฟล์นี้โดยไม่ต้อง import */
 /* You can add global styles to this file, and also import other style files */
+
 @use './scss/common';
+// นำเข้า _common.scss: mixins set-block() และ layout-block()
+
 @use './scss/material';
+// นำเข้า _material.scss: mixin set-symbol() และ function appearance() สำหรับ Material Icons
+
+// =====================================================================
+// Material Symbols Icon Font — Global Settings
+// =====================================================================
 
 .material-symbols-outlined {
+  // class ที่ใส่ใน <i> elements เพื่อแสดง Material Symbols icons
   font-variation-settings: var(--app-icon-variation);
+  // ใช้ --app-icon-variation CSS custom property ในการกำหนด icon style
+  // ทำให้ icon variation ถูก control จากที่เดียว (ใน :root)
 }
 
+// =====================================================================
+// Design System — CSS Custom Properties (CSS Variables)
+// =====================================================================
+
 :root {
+  // :root = html element (highest specificity pseudo-class)
+  // กำหนด CSS custom properties (variables) ให้ทั้ง app ใช้ร่วมกัน
+
   font-family: system-ui, sans-serif;
+  // ใช้ system font ของ OS (SF Pro บน macOS, Segoe UI บน Windows, Roboto บน Android)
+  // fallback: sans-serif ถ้าไม่มี system-ui
+
   font-size: 16px;
+  // กำหนด root font-size = 16px
+  // ทำให้ 1rem = 16px ทั่วทั้ง app (ง่ายต่อ responsive sizing)
+
+  // ─── Light Mode Colors ───────────────────────────────────────────
   --light-primary-one: #7b61ff;
+  // primary color หลัก (สีม่วงอ่อน) สำหรับ light mode — ใช้กับ buttons, links, borders
+
   --light-primary-two: #ff6fb5;
+  // primary color รอง (สีชมพู) สำหรับ light mode — ใช้กับ hover, active states
+
   --light-accent-one: #e6e0ff;
+  // accent color หลัก (สีม่วงอ่อนมาก) สำหรับ light mode — ใช้กับ borders, backgrounds
+
   --light-accent-two: #ffe0ef;
+  // accent color รอง (สีชมพูอ่อน) สำหรับ light mode — ใช้กับ active backgrounds
+
   --light-main-bg-clr: #f9f9f9;
+  // สี background หลักของ page ใน light mode (เกือบขาว)
+
   --light-sect-bg-clr: #f8f7ff;
+  // สี background ของ section/card ใน light mode (ม่วงอ่อนมากๆ)
+
   --light-pri-text: #150b21;
+  // สีตัวอักษรหลัก light mode (เกือบดำ, มีโทนม่วงเล็กน้อย)
+
   --light-sec-text: #6b6685;
+  // สีตัวอักษรรอง light mode (เทาม่วง) ใช้กับ labels, secondary info
+
   --light-highlight: #4cd7a5;
+  // สี highlight (เขียวฟ้า) ใช้กับ success state หรือ highlight text
 
+  // ─── Dark Mode Colors ────────────────────────────────────────────
   --dark-primary-one: #9f8cff;
+  // primary color หลัก dark mode (สีม่วงสว่างขึ้นเพื่อ contrast กับ dark background)
+
   --dark-primary-two: #ff85c1;
+  // primary color รอง dark mode (สีชมพูสว่างขึ้น)
+
   --dark-accent-one: #2a244d;
+  // accent color หลัก dark mode (ม่วงเข้ม) ใช้กับ borders, card backgrounds
+
   --dark-accent-two: #402034;
+  // accent color รอง dark mode (ชมพูเข้ม) ใช้กับ active/hover backgrounds
+
   --dark-main-bg-clr: #150b21;
+  // สี background หลัก dark mode (ม่วงเข้มมาก เกือบดำ)
+
   --dark-sect-bg-clr: #1a1630;
+  // สี background section dark mode (ม่วงเข้ม อ่อนกว่า main background นิดหน่อย)
+
   --dark-pri-text: #f9f9f9;
+  // สีตัวอักษรหลัก dark mode (เกือบขาว)
+
   --dark-sec-text: #cfcbea;
+  // สีตัวอักษรรอง dark mode (ม่วงอ่อน)
+
   --dark-highlight: #5be0b5;
+  // สี highlight dark mode (เขียวฟ้าสว่าง)
 
+  // ─── Semantic Colors ─────────────────────────────────────────────
   --error: #ff6b6b;
+  // สี error ทั่วทั้ง app (แดงอ่อน) — ใช้กับ error messages, warn buttons, validation errors
+  // ไม่แยก light/dark เพราะ error color ควรชัดเจนในทั้งสอง mode
 
+  // ─── Theme-Aware Surface Colors ──────────────────────────────────
   --app-surface-clr: light-dark(#f9f9f9, #1f1b2e);
+  // surface color (background หลัก): เลือก light หรือ dark ตาม OS color scheme
+  // light mode: #f9f9f9 (เกือบขาว)
+  // dark mode: #1f1b2e (ม่วงเข้ม)
+
   --app-on-surface-clr: light-dark(#150b21, #f9f9f9);
+  // on-surface color (ตัวอักษรบน surface): contrast กับ --app-surface-clr เสมอ
+  // light mode: เข้ม (#150b21) เพราะ surface สว่าง
+  // dark mode: อ่อน (#f9f9f9) เพราะ surface มืด
 
   color-scheme: light dark;
+  // บอก browser ว่า app รองรับทั้ง light และ dark mode
+  // ทำให้ browser form controls (input, select ฯลฯ) ปรับตาม OS preference อัตโนมัติ
+
   color: var(--dark-pri-text);
+  // สีตัวอักษร default — ใช้ dark primary text (#f9f9f9)
+  // หมายเหตุ: body จะ override ด้วย --app-on-surface-clr
+}
+
+// =====================================================================
+// Body — Global Layout Reset
+// =====================================================================
+
+app-root {
+  display: block;
 }
 
 body {
   background-color: var(--app-surface-clr);
   color: var(--app-on-surface-clr);
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
+    // reset heading styles ทั้งหมด
     margin: 0;
+    // ลบ default margin ของ headings (browser กำหนด margin บน-ล่าง)
+
     color: var(--dark-primary-two);
+    // headings ใช้สี primary two (ชมพู) สร้าง visual hierarchy ที่น่าสนใจ
   }
 }
 
+// =====================================================================
+// Form Input — Number (Global Styles)
+// =====================================================================
+
 /* Global styles for number inputs */
 input[type='number'] {
+  // styles สำหรับ number input ทั่วทั้ง app (เช่น pagination input)
+
   width: auto;
+  // ความกว้างตามเนื้อหา (ไม่ขยายเต็ม container เหมือน text input)
+
   padding: 0.5rem 0.75rem;
+  // padding ด้านบน-ล่าง 0.5rem, ซ้าย-ขวา 0.75rem
+
   border: 1px solid var(--dark-accent-one);
+  // border บางๆ ด้วย accent color
+
   background-color: transparent;
+  // background โปร่งใส (รับสีจาก parent)
+
   color: var(--app-on-surface-clr);
+  // สีตัวอักษรตาม theme
+
   border-radius: 6px;
+  // มุมโค้ง 6px
+
   font-size: 1rem;
+  // ขนาดตัวอักษรปกติ
+
   line-height: 1;
+  // line-height 1 ทำให้ input สูงพอดีกับ font
+
   transition:
     box-shadow 0.12s ease,
     border-color 0.12s ease,
     transform 0.08s ease;
+  // smooth transitions สำหรับ focus effect
 }
 
 input[type='number']:focus {
+  // styles เมื่อ number input ถูก focus
+
   outline: none;
+  // ลบ default browser outline
+
   border-color: var(--dark-primary-one);
+  // เปลี่ยน border เป็น primary color
+
   box-shadow: 0 0 0 4px rgba(159, 140, 255, 0.08);
+  // focus ring กว้าง (4px) ด้วย primary color semi-transparent
+
   background-color: var(--dark-accent-one);
+  // เปลี่ยน background เป็น accent color เมื่อ focus (subtle highlight)
+
   transform: translateY(-1px);
+  // ยก input ขึ้นเล็กน้อย (-1px) เพื่อ micro-interaction effect
 }
 
 .input-row input[type='number'] {
+  // number input ที่อยู่ใน .input-row class
   padding-right: 0.5rem;
+  // ลด padding ด้านขวาเพื่อ align ใน row layout
 }
 
 input[type='number']::placeholder {
   color: var(--dark-pri-text);
+  // สี placeholder สำหรับ number input
 }
 
+// =====================================================================
+// Navigation Bar — ul.nav-bar
+// =====================================================================
+
 ul.nav-bar {
+  // Global nav bar สำหรับ lists ที่ใช้ class nav-bar
   list-style: none;
+  // ลบ bullet points
+
   padding: 1rem 0;
+  // padding บน-ล่าง 1rem, ไม่มี padding ซ้าย-ขวา
+
   display: flex;
+  // flexbox layout สำหรับ horizontal nav
+
   justify-content: center;
+  // center nav items
+
   cursor: pointer;
+  // cursor pointer เมื่อ hover
 
   li {
     display: inline;
+    // ให้ li อยู่ในบรรทัดเดียวกัน
+
     width: auto;
+    // ความกว้างตามเนื้อหา
+
     margin-right: 0.5rem;
+    // ระยะห่างระหว่าง nav items
+
     list-style: none;
+    // ลบ list style (reset)
+
     font-size: 1.65rem;
+    // ขนาดตัวอักษรใหญ่สำหรับ nav links
+
     a {
+      // styles สำหรับ nav link
       width: auto;
       text-decoration: none;
+      // ลบ underline เริ่มต้นของ link
+
       border: 2px solid var(--dark-primary-one);
+      // border รอบ link ด้วย primary color (pill/badge style)
+
       border-radius: 5px;
+      // มุมโค้ง 5px
+
       padding: 0.5rem 0.85rem;
+      // padding ด้านบน-ล่าง 0.5rem, ซ้าย-ขวา 0.85rem
+
       background-color: transparent;
+      // background โปร่งใส (outlined style)
+
       color: var(--dark-primary-one);
+      // สีตัวอักษร = primary color
+
       font-weight: 600;
+      // น้ำหนักตัวอักษร semi-bold
 
       &:hover {
+        // styles เมื่อ hover
         color: var(--dark-primary-two);
         background-color: var(--dark-accent-two);
         border-color: var(--dark-primary-two);
+        // เปลี่ยนสีเป็น primary two (ชมพู) และ accent two background
       }
     }
+
     &.app-st-active {
+      // styles สำหรับ active nav item (RouterLinkActive directive เพิ่ม class นี้)
       a {
         color: var(--dark-primary-two);
         background-color: var(--dark-accent-two);
         border-color: var(--dark-primary-two);
+        // active state: สีชมพูพร้อม accent background
       }
     }
   }
 }
 
+// =====================================================================
+// Material Symbols Icon — Global Helper
+// =====================================================================
+
 /* Google Material Symbols helper */
 .material-symbols-outlined {
+  // styles สำหรับ Material Symbols icon (กำหนด font properties)
   font-family: 'Material Symbols Outlined';
+  // ใช้ icon font ที่โหลดจาก Google Fonts
+
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
+  // icon variation:
+  //   FILL 0: outlined (ไม่ filled)
+  //   wght 400: น้ำหนักปกติ
+  //   GRAD 0: grade ปกติ
+  //   opsz 24: optimal size 24px
+
   font-size: 1.05rem;
+  // ขนาด icon เล็กกว่า text นิดหน่อยเพื่อ visual balance
+
   line-height: 1;
+  // ไม่เพิ่มช่องว่างบน-ล่าง
+
   display: inline-block;
+  // แสดงใน flow ของ text
+
   vertical-align: middle;
+  // จัดตำแหน่ง icon ตรงกลาง vertical ของ text
 }
+
 button {
   cursor: pointer;
+  // ทุก button ใน app ใช้ cursor pointer (บาง browser ไม่ set cursor ให้ button)
 }
+
+// =====================================================================
+// Page Navigation Component — ._page-navigation
+// =====================================================================
 
 // _page-navigation component styles
 // Compatible with your existing styles.scss design system
 
 ._page-navigation {
+  // Container สำหรับ pagination control (next/prev + page info)
   display: flex;
   align-items: center;
   justify-content: space-between;
+  // info text ซ้าย, navigation buttons ขวา
+
   padding: 0.5rem 1rem;
   background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+  // background ตาม color scheme
+
   border: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  // border บางๆ ด้วย accent color
+
   border-radius: 10px;
+  // มุมโค้ง 10px (pill-like shape)
+
   gap: 1rem;
+  // ระยะห่างระหว่าง info text และ buttons
+
   font-size: 0.875rem;
+  // ขนาดตัวอักษรเล็ก
+
   margin-bottom: 10px;
+  // margin ด้านล่างก่อน list content
 
   // Info span (item count + page number)
   > span {
+    // ส่วนแสดงข้อมูล เช่น "Showing 20 of 100 items — Page 2"
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    // wrap ถ้า text ยาวเกินไป
+
     gap: 0.25rem 0.5rem;
+    // ระยะห่างระหว่าง word items
+
     color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+    // สีตัวอักษรรอง (เบากว่า primary)
+
     line-height: 1.4;
 
     b {
       color: light-dark(var(--light-pri-text), var(--dark-pri-text));
       font-weight: 600;
+      // ตัวอักษรหนาสำหรับตัวเลขสำคัญ
     }
 
     // Loading / error status badges
     b._status-loading {
+      // badge สีม่วงพร้อม animation สำหรับ loading state
       color: light-dark(var(--light-primary-one), var(--dark-primary-one));
       background: light-dark(var(--light-accent-one), var(--dark-accent-one));
       padding: 0.1rem 0.5rem;
       border-radius: 999px;
+      // pill shape (border-radius ใหญ่มาก)
+
       font-size: 0.78rem;
       letter-spacing: 0.03em;
       animation: _nav-pulse 1.4s ease-in-out infinite;
+      // pulse animation แสดงว่ากำลังโหลด
     }
 
     b._status-warning {
+      // badge สีแดงสำหรับ error state
       color: var(--error);
       background: color-mix(in srgb, var(--error) 12%, transparent);
+      // background: error color 12% opacity (ชมพูอ่อนมาก)
+
       padding: 0.1rem 0.5rem;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -192,28 +420,35 @@ button {
 
     // Highlighted numbers
     .app-cl-number {
+      // class สำหรับตัวเลขที่ต้องการ highlight
       color: light-dark(var(--light-primary-one), var(--dark-primary-one));
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      // tabular-nums: ทุกตัวเลขมีความกว้างเท่ากัน (ป้องกัน layout shift เมื่อเลขเปลี่ยน)
     }
   }
 
   // Navigation button list
   ul.app-cmp-nav {
+    // list ของ navigation buttons (prev, next, page numbers)
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     align-items: center;
     gap: 0.375rem;
+    // ระยะห่างระหว่าง buttons
 
     li {
       a {
+        // แต่ละ pagination button (square icon button)
         display: flex;
         align-items: center;
         justify-content: center;
         width: 2rem;
         height: 2rem;
+        // ขนาด 32x32px
+
         border-radius: 8px;
         border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
         background: transparent;
@@ -223,24 +458,30 @@ button {
         .material-symbols-outlined {
           font-size: 1.1rem;
           pointer-events: none;
+          // ป้องกัน icon intercept click event
         }
 
         // Active / hoverable state
         &[href],
         &[routerLink] {
+          // เฉพาะ link ที่มี href หรือ routerLink (ไม่ใช่ disabled)
           &:hover {
             color: light-dark(var(--light-primary-two), var(--dark-primary-two));
             background: light-dark(var(--light-accent-two), var(--dark-accent-two));
             border-color: light-dark(var(--light-primary-two), var(--dark-primary-two));
             box-shadow: 0 3px 10px color-mix(in srgb, var(--dark-primary-two) 20%, transparent);
+            // subtle shadow เมื่อ hover
           }
         }
 
         // Disabled state (no routerLink / href)
         &:not([href]):not([routerLink]) {
+          // link ที่ไม่มี href หรือ routerLink = disabled
           opacity: 0.3;
+          // โปร่งใส 70% แสดงว่า disabled
           cursor: not-allowed;
           pointer-events: none;
+          // ป้องกัน interaction
         }
       }
     }
@@ -249,36 +490,56 @@ button {
 
 // Pulse animation for loading state
 @keyframes _nav-pulse {
+  // keyframe animation สำหรับ loading badge ใน navigation
   0%,
   100% {
     opacity: 1;
+    // เริ่มและจบ: opacity เต็ม
   }
   50% {
     opacity: 0.45;
+    // กลาง animation: opacity ลดลงครึ่งหนึ่ง (fade effect)
   }
 }
+
+// =====================================================================
+// Search Form — ._search-fieldset
+// =====================================================================
 
 // Search form component styles
 // Compatible with your existing styles.scss design system
 
 form {
+  // styles พื้นฐานสำหรับ <form> ทั้งหมด
   width: 100%;
+  // form ขยายเต็มความกว้าง parent
+
   margin-bottom: 10px;
+  // margin ด้านล่างก่อน content ถัดไป
 
   ._search-fieldset {
+    // fieldset ที่ใช้เป็น search bar (search input + clear button)
     display: flex;
     align-items: center;
     gap: 0.5rem;
+
     border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
     border-radius: 10px;
+    // rounded container สำหรับ search bar
+
     padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    // padding ซ้ายมากกว่าขวา เพราะ input text ควรมีระยะห่างจาก border
+
     background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
     margin: 0;
+    // ลบ default fieldset margin
 
     // Focus-within: highlight the whole fieldset when input is active
     &:focus-within {
+      // เมื่อ child element ใน fieldset ถูก focus
       border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-primary-one) 10%, transparent);
+      // highlight ทั้ง fieldset เมื่อ input active (accessibility)
     }
 
     // Disabled state
@@ -286,39 +547,53 @@ form {
     &[disabled] {
       opacity: 0.45;
       pointer-events: none;
+      // fieldset ที่ disabled: โปร่งใสและไม่ตอบสนอง interaction
     }
 
     // Text input — borderless inside the fieldset
     input[type='text'] {
+      // input ข้างในไม่มี border เพราะ fieldset เป็น border แล้ว
       flex: 1;
+      // ขยายเต็มพื้นที่ที่เหลือใน fieldset
+
       min-width: 0;
+      // ป้องกัน flex item overflow (flex item ต้องมี min-width: 0 เพื่อ shrink ได้)
+
       border: none;
       outline: none;
+      // ลบ border และ outline เพราะ fieldset จัดการแทน
+
       background: transparent;
       color: light-dark(var(--light-pri-text), var(--dark-pri-text));
       font-size: 0.9375rem;
       line-height: 1.5;
       padding: 0.375rem 0;
       caret-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      // สี cursor (text caret) = primary color เพื่อ visual consistency
 
       &::placeholder {
         color: light-dark(var(--light-sec-text), var(--dark-sec-text));
         opacity: 0.7;
+        // placeholder เบากว่า actual text
       }
     }
 
     // Clear button
     button.app-cmp-button.app-cl-warn {
+      // ปุ่ม X สำหรับ clear search text
       display: flex;
       align-items: center;
       justify-content: center;
       width: 2rem;
       height: 2rem;
       flex-shrink: 0;
+      // ไม่ shrink (คงขนาดไว้เสมอ)
+
       border: none;
       border-radius: 7px;
       background: transparent;
       color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+      // สีเบา (secondary) เมื่อยังไม่ hover
 
       .material-symbols-outlined {
         font-size: 1.1rem;
@@ -328,31 +603,58 @@ form {
       &:hover {
         color: var(--error);
         background: color-mix(in srgb, var(--error) 12%, transparent);
+        // hover: เปลี่ยนเป็นสีแดง เพื่อบอกว่าจะ "ลบ" search text
       }
     }
   }
 }
 
+// =====================================================================
+// Star Wars Root Layout
+// =====================================================================
+
 app-star-wars-root {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
   width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
 
   > * {
-    width: 100%;
     max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
   }
 }
+
+app-google-root {
+  display: block;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+
+  > * {
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+}
+
+// =====================================================================
+// Data List — ._data-list (reused across people-list, film-list, etc.)
+// =====================================================================
 
 // people-list component styles
 
 :host {
+  // pseudo-class สำหรับ component host element (Angular Shadow DOM)
   display: block;
   width: 100%;
 }
 
 ._data-list {
+  // list ที่ใช้แสดง items เช่น people list, film list
   list-style: none;
   padding: 0;
   margin: 0;
@@ -360,14 +662,21 @@ app-star-wars-root {
 
   li {
     border-bottom: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    // เส้นแบ่งระหว่าง items
+
     transition: background 0.15s ease;
+    // smooth background transition เมื่อ hover
 
     &:first-child {
       border-top: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+      // เส้นบนสุดของ list item แรก
     }
 
     a {
+      // link ครอบ item ทั้งหมด (clickable area)
       display: block;
+      // block ทำให้ clickable area ขยายเต็มความกว้าง li
+
       padding: 0.65rem 0.875rem;
       text-decoration: none;
       color: light-dark(var(--light-pri-text), var(--dark-pri-text));
@@ -375,31 +684,42 @@ app-star-wars-root {
 
       &:hover {
         color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        // เปลี่ยนสีเป็น primary เมื่อ hover
       }
     }
 
     &:hover {
       background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+      // highlight row เมื่อ hover
     }
 
     &:has(a.active) {
+      // CSS :has() — เลือก li ที่มี a.active เป็น child
       background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+      // highlight row ที่มี active link (current route)
     }
   }
 }
 
 ._empty-message {
+  // ข้อความแสดงเมื่อไม่มีข้อมูล (Not Found)
   text-align: center;
   padding: 2rem 1rem;
   color: light-dark(var(--light-sec-text), var(--dark-sec-text));
   font-size: 0.9375rem;
   font-style: italic;
   opacity: 0.7;
+  // โปร่งใสเล็กน้อย แสดงว่าเป็น "empty state" ไม่ใช่ content จริง
 }
+
+// =====================================================================
+// Navigation Back Button — ul.app-cmp-nav
+// =====================================================================
 
 // back-button / view-page navigation styles
 
 ul.app-cmp-nav {
+  // nav list สำหรับ buttons เช่น Back button
   list-style: none;
   padding: 0;
   margin: 0;
@@ -409,10 +729,15 @@ ul.app-cmp-nav {
 
   li {
     button {
+      // button ภายใน nav list
       display: inline-flex;
       align-items: center;
       gap: 0.375rem;
+      // ระยะห่างระหว่าง icon และ text
+
       padding: 0.4rem 0.875rem 0.4rem 0.625rem;
+      // padding ซ้ายน้อยกว่าขวา (icon อยู่ซ้าย)
+
       border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
       border-radius: 8px;
       background: transparent;
@@ -429,52 +754,82 @@ ul.app-cmp-nav {
         color: light-dark(var(--light-primary-one), var(--dark-primary-one));
         background: light-dark(var(--light-accent-one), var(--dark-accent-one));
         border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        // hover: เปลี่ยนสีเป็น primary
       }
     }
   }
 }
 
+// =====================================================================
+// Data View Grid — ._data-view (definition list key-value display)
+// =====================================================================
+
 // person-view / data-view component styles
 
 :host {
+  // component host element
   display: block;
   width: 100%;
 }
 
 hr {
+  // horizontal rule separator
   border: none;
   border-top: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  // เส้นแบ่ง 1px ด้วย accent color
   margin: 0;
 }
 
 ._data-view {
+  // Container สำหรับแสดงข้อมูล key-value เช่น person details
+  // ใช้ CSS Grid เพื่อ align label (dt) และ value (dd) columns
   display: grid;
   grid-template-columns: minmax(160px, 220px) 1fr;
+  // คอลัมน์ 1: label width 160-220px
+  // คอลัมน์ 2: value ขยายเต็มพื้นที่ที่เหลือ
+
   margin: 0;
   padding: 0.5rem 0;
 
   dt,
   dd {
+    // ทั้ง dt (term/label) และ dd (description/value) มี shared styles
     padding: 0.6rem 0.875rem;
     margin: 0;
+    // ลบ default dd margin
+
     border-bottom: 1px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    // เส้นแบ่งระหว่างแต่ละ row
+
     display: flex;
     align-items: flex-start;
 
     &:last-of-type {
       border-bottom: none;
+      // ไม่มีเส้นแบ่งใต้ row สุดท้าย
     }
   }
 
   // Label column
   dt {
     font-size: 0.8125rem;
+    // ขนาดตัวอักษรเล็กกว่า value
+
     font-weight: 600;
     color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+    // สีรอง (เบากว่า primary)
+
     text-transform: uppercase;
+    // label เป็น uppercase เช่น "NAME", "HEIGHT"
+
     letter-spacing: 0.04em;
+    // ระยะห่าง letter เพิ่มขึ้นเล็กน้อย เหมาะกับ uppercase text
+
     background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+    // label column มี background เบาๆ แยกจาก value column
+
     align-items: center;
+    // center content ใน label column
   }
 
   // Value column
@@ -483,23 +838,26 @@ hr {
     color: light-dark(var(--light-pri-text), var(--dark-pri-text));
     background: transparent;
     flex-direction: column;
+    // ถ้า value มีหลาย item (list) เรียงแนวตั้ง
     gap: 0.25rem;
 
     // Hover row highlight
     &:hover {
       background: light-dark(var(--light-accent-one), var(--dark-accent-one));
-
     }
   }
 
   // Row hover — highlight both dt and dd together
   dt:has(+ dd:hover),
   dd:hover {
+    // เมื่อ hover ที่ dd → highlight ทั้ง dt และ dd ของ row เดียวกัน
+    // dt:has(+ dd:hover): dt ที่มี dd ถัด next sibling กำลัง hover
     background: light-dark(var(--light-accent-one), var(--dark-accent-one));
   }
 
   // Links
   a.app-cmp-link {
+    // link style ภายใน data view
     color: light-dark(var(--light-primary-one), var(--dark-primary-one));
     text-decoration: none;
     font-weight: 500;
@@ -507,22 +865,26 @@ hr {
       color 0.15s ease,
       text-decoration-color 0.15s ease;
     text-underline-offset: 3px;
+    // offset ระหว่าง text และ underline
 
     &:hover {
       color: light-dark(var(--light-primary-two), var(--dark-primary-two));
       text-decoration: underline;
       text-decoration-color: light-dark(var(--light-primary-two), var(--dark-primary-two));
+      // hover: เปลี่ยนสีและแสดง underline
     }
   }
 
   // Lists inside dd (films etc.)
   ul {
+    // list ภายใน dd (เช่น ชื่อ films หรือ characters)
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
+    // ระยะห่างระหว่าง list items
 
     li {
       display: flex;
@@ -531,20 +893,29 @@ hr {
       font-size: 0.9375rem;
 
       &::before {
+        // bullet point แบบ custom (จุดกลม)
         content: '';
         display: inline-block;
         width: 4px;
         height: 4px;
         border-radius: 50%;
+        // วงกลม
+
         background: light-dark(var(--light-primary-one), var(--dark-primary-one));
+        // สีจุด = primary color
+
         flex-shrink: 0;
+        // จุดไม่ shrink แม้ text ยาว
+
         margin-top: 1px;
+        // ปรับตำแหน่งแนวตั้งเล็กน้อย
       }
     }
   }
 
   // Status badges
   ._status-loading {
+    // badge "Loading" ที่ animate ใน data view
     color: light-dark(var(--light-primary-one), var(--dark-primary-one));
     background: light-dark(var(--light-accent-one), var(--dark-accent-one));
     padding: 0.1rem 0.6rem;
@@ -553,9 +924,11 @@ hr {
     font-weight: 600;
     letter-spacing: 0.03em;
     animation: _pulse 1.4s ease-in-out infinite;
+    // pulse animation แสดงว่ากำลังโหลด
   }
 
   ._status-warning {
+    // badge error ใน data view
     color: var(--error);
     background: color-mix(in srgb, var(--error) 12%, transparent);
     padding: 0.1rem 0.6rem;
@@ -567,11 +940,391 @@ hr {
 }
 
 @keyframes _pulse {
+  // keyframe animation สำหรับ loading badges ทั่วไป
   0%,
   100% {
     opacity: 1;
   }
   50% {
     opacity: 0.45;
+    // กลาง animation opacity ลดลงสร้าง pulse effect
   }
+}
+
+// =====================================================================
+// Buttons — app-cmp-button / app-cl-filled / app-cl-warn
+// =====================================================================
+
+a.app-cmp-button,
+button.app-cmp-button {
+  // Button component styles: ใช้กับทั้ง <a> (link-button) และ <button>
+  // ทำให้ทั้งสองมี appearance เหมือนกัน
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  // ระยะห่างระหว่าง icon และ text ใน button
+
+  padding: 0.45rem 1rem;
+  border: 1.5px solid transparent;
+  // border โปร่งใสเป็น base (variant classes เพิ่มสีให้)
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+  text-decoration: none;
+  // ลบ underline สำหรับ <a> element
+
+  user-select: none;
+  // ป้องกัน text selection เมื่อ double-click button
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease,
+    transform 0.08s ease;
+  // smooth transitions สำหรับ hover/active effects
+  // transform transition เร็วกว่า (0.08s) เพื่อ snap กลับเร็วหลัง click
+
+  i.material-symbols-outlined {
+    font-size: 1.05rem;
+    pointer-events: none;
+    // ป้องกัน icon intercept click events
+  }
+
+  &:disabled,
+  &[disabled] {
+    // disabled button: โปร่งใสและ cursor เปลี่ยน
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &.app-cl-filled {
+    // "filled" variant: outlined button ด้วย primary color
+    background: transparent;
+    color: var(--dark-primary-one);
+    border: 1.5px solid var(--dark-primary-one);
+
+    &:hover:not(:disabled) {
+      // hover: เปลี่ยนเป็น primary two (ชมพู)
+      color: var(--dark-primary-two);
+      background: var(--dark-accent-two);
+      border-color: var(--dark-primary-two);
+    }
+
+    &:active:not(:disabled) {
+      // click: ให้ visual feedback ด้วย brightness และ transform
+      filter: brightness(0.94);
+      // เข้มขึ้นเล็กน้อย
+      transform: translateY(1px);
+      // กดลง 1px (button push effect)
+    }
+  }
+
+  &.app-cl-warn {
+    // "warn" variant: outlined button ด้วย error color (แดง/ชมพู)
+    background: transparent;
+    color: var(--error);
+    border-color: var(--error);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      // background error color 10% opacity
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--error) 20%, transparent);
+      // subtle red shadow
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(1px);
+      // button push effect
+    }
+  }
+}
+
+// nav links styled as filled buttons
+ul.app-cmp-nav.app-cl-filled li a {
+  // link ใน nav list ที่มี class app-cl-filled แสดงเป็น button style
+  border: 1.5px solid var(--dark-primary-one);
+  color: var(--dark-primary-one);
+
+  &:hover {
+    color: var(--dark-primary-two);
+    background: var(--dark-accent-two);
+    border-color: var(--dark-primary-two);
+  }
+}
+
+// =====================================================================
+// Form Inputs — Global (email, tel, date, textarea)
+// =====================================================================
+
+// =====================================================================
+// Form inputs — global (email, tel, date, textarea)
+// =====================================================================
+
+input[type='email'],
+input[type='tel'],
+input[type='date'],
+input[type='datetime-local'],
+textarea {
+  // shared styles สำหรับ form input types ทั้งหมด (ยกเว้น text ที่กำหนดใน app.scss)
+
+  width: 100%;
+  // ขยายเต็มความกว้าง container
+
+  box-sizing: border-box;
+  // width รวม padding และ border
+
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  border-radius: 8px;
+  background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+  color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+  font-size: 0.9375rem;
+  font-family: inherit;
+  // รับ font-family จาก parent (ไม่ใช้ browser default)
+
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &::placeholder {
+    color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+    opacity: 0.7;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dark-primary-one) 15%, transparent);
+    // focus ring 3px
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    // disabled input: โปร่งใสและ cursor เปลี่ยน
+  }
+}
+
+// =====================================================================
+// Global Status Utilities
+// =====================================================================
+
+// =====================================================================
+// Global status utilities
+// =====================================================================
+
+b._status-loading,
+span._status-loading {
+  // loading indicator ทั่วไปที่ animate (ไม่ใช่ใน ._data-view)
+  color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+  animation: _pulse 1.4s ease-in-out infinite;
+  // pulse animation
+}
+
+b._status-warning,
+span._status-warning {
+  // error text ทั่วไป
+  color: var(--error);
+}
+
+._status-container,
+._error-container {
+  // container สำหรับ full-width status messages (loading/error page)
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1rem;
+  // padding ใหญ่เพื่อ center content ใน page
+
+  font-size: 0.9375rem;
+  gap: 0.5rem;
+  // ระยะห่างระหว่าง icon และ text
+}
+
+// =====================================================================
+// Google Module Header — ._google-header
+// =====================================================================
+
+/* ── Header container ─────────────────────────────────────────────── */
+._google-header {
+  // Header bar สำหรับ Google module pages
+  // มีทั้ง nav links (Events | People) และ user info pill
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  // nav ซ้าย, user info ขวา
+
+  flex-wrap: wrap;
+  // wrap ถ้าหน้าจอแคบ
+
+  gap: 0.75rem;
+  padding: 0.625rem 0 0.875rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  // ต้องการ position: relative เพื่อ position ::after pseudo-element
+}
+
+/* สองชั้น: border ธรรมดา + gradient accent บนทับ */
+._google-header::after {
+  // pseudo-element สร้าง gradient line ที่ด้านล่างของ header
+  content: '';
+  position: absolute;
+  // วางทับบน header
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  // เส้นบาง 1.5px
+
+  background: linear-gradient(
+    90deg,
+    var(--dark-primary-one) 0%,
+    var(--dark-primary-two) 40%,
+    transparent 100%
+  );
+  // gradient จากซ้ายไปขวา: สีม่วง → สีชมพู → โปร่งใส
+  // สร้าง visual separator ที่สวยงาม
+
+  border-radius: 1px;
+}
+
+/* ── Nav tabs (Events | People) ──────────────────────────────────── */
+._google-header .app-cmp-nav {
+  // nav list ใน google header
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  // ระยะห่างระหว่าง nav items ใหญ่กว่าปกติ
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+._google-header .app-cmp-nav li a {
+  // nav link สำหรับ Events/People tabs
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--dark-primary-one);
+  color: var(--dark-primary-one);
+  background: transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+._google-header .app-cmp-nav li a .material-symbols-outlined {
+  // icon ภายใน nav link
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+._google-header .app-cmp-nav li a:hover {
+  color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+  border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+  background: light-dark(var(--light-accent-one), var(--dark-accent-one));
+}
+
+._google-header .app-cmp-nav li.app-st-active a {
+  color: var(--dark-primary-two);
+  border-color: var(--dark-primary-two);
+  background-color: var(--dark-accent-two);
+}
+
+// =====================================================================
+// Google Module User Info Pill — ._google-bar
+// =====================================================================
+
+/* ── User info pill ──────────────────────────────────────────────── */
+._google-bar {
+  // pill container แสดงข้อมูล user ที่ login อยู่ (avatar + name + logout button)
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  // ไม่ shrink แม้ header แคบ
+
+  padding: 0.3rem 0.5rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  // pill shape (กลมมากๆ)
+
+  border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+  background: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+}
+
+/* Avatar image */
+._google-bar ._avatar {
+  // รูป avatar ของ user (รูปโปรไฟล์ Google)
+  width: 1.9rem;
+  height: 1.9rem;
+  // ขนาด ~30px
+
+  border-radius: 50%;
+  // วงกลม
+
+  object-fit: cover;
+  // ครอบ container แบบ maintain aspect ratio
+
+  flex-shrink: 0;
+  // ไม่ shrink
+
+  border: 2px solid light-dark(var(--light-primary-one), var(--dark-primary-one));
+  // border สีม่วงรอบรูป
+
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--dark-primary-one) 25%, transparent);
+  // subtle glow รอบ avatar
+}
+
+/* Username */
+._google-bar ._user-name {
+  // ชื่อ user ที่แสดงใน pill
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+  max-width: 13rem;
+  // จำกัดความกว้างสูงสุด
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  // แสดง "..." ถ้าชื่อยาวเกิน
+
+  white-space: nowrap;
+  // ไม่ wrap ชื่อไปบรรทัดใหม่
+}
+
+.app-btn-logout {
+  // logout button ใน user pill
+  border-radius: 50px;
+  // pill-shaped button
+}
+
+// =====================================================================
+// Event Insert Page Layout
+// =====================================================================
+
+app-event-insert-page {
+  // custom element selector สำหรับ EventInsertPage component
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  // ระยะห่างระหว่าง form sections
+
+  padding: 1rem;
+  // padding รอบ content
 }

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for f:*)",
+      "Bash(do)",
+      "Bash(echo \"=== $f ===\")",
+      "Read(//d/954447/week-11/**)",
+      "Bash(done)",
+      "Bash(npx ng:*)"
+    ]
+  }
+}

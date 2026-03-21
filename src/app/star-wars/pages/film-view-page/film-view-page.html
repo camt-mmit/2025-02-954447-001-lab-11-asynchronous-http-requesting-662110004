@@ -1,16 +1,20 @@
+<!-- Template ของ FilmViewPage -->
+<!-- แสดง header navigation และ film details -->
+
 <header>
   <nav class="_page-navigation">
     <span>
       @if (resource.error()) {
-      <b class="_status-warning">Error</b>
+        <b class="_status-warning">Error</b>
       } @else if (resource.isLoading()) {
-      <b class="_status-loading">Loading</b>
+        <b class="_status-loading">Loading</b>
       }
     </span>
 
     <ul class="app-cmp-nav">
       <li>
         <button type="button" (click)="goBack()">
+          <!-- เรียก goBack() เพื่อ browser history back -->
           <i class="material-symbols-outlined">chevron_backward</i>
           Back
         </button>
@@ -20,7 +24,9 @@
 </header>
 
 @if (resource.hasValue()) {
-<app-film-view [data]="resource.value()" [moduleRoute]="moduleRoute" />
+  <!-- ส่ง Film data และ moduleRoute ให้ FilmView component -->
+  <!-- FilmView จะดึงข้อมูล characters และ planets จาก URL arrays ใน film.characters และ film.planets -->
+  <app-film-view [data]="resource.value()" [moduleRoute]="moduleRoute" />
 } @else if (resource.error(); as error) {
-<p class="_error-message">{{ error.message }}</p>
+  <p class="_error-message">{{ error.message }}</p>
 }

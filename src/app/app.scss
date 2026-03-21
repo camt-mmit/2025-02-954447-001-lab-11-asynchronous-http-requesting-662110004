@@ -1,21 +1,118 @@
+// ไฟล์นี้คือ Global Component Styles สำหรับ app root component
+// ใช้กับ layout ของ main content area และ active navigation link styles
+// Scope: styles ใน app.scss มีผลเฉพาะ template ของ App component
+//        (Angular component style encapsulation)
+
 main {
+  // styles สำหรับ <main> element ใน app.html
+  // เป็น container หลักของ router-outlet content
+
   max-width: 85%;
+  // จำกัดความกว้างสูงสุดที่ 85% ของ viewport width
+  // ป้องกันเนื้อหาขยายกว้างเกินไปบน ultra-wide screen
+
   margin: 0 auto;
+  // margin 0 ด้านบน-ล่าง, auto ด้านซ้าย-ขวา = center content horizontally
+  // ทำให้เนื้อหาอยู่กลาง screen เสมอ
 }
 
 a.app-st-active {
+  // style สำหรับ navigation link ที่ active (route ปัจจุบัน)
+  // .app-st-active ถูก add โดย Angular RouterLinkActive directive
+  // (ดูใน app.html: routerLinkActive="app-st-active")
+
   color: var(--dark-primary-two);
+  // เปลี่ยนสีตัวอักษร link เป็น primary color ที่สอง
+  // var(--dark-primary-two): CSS custom property จาก styles.scss
+
   border-color: var(--dark-primary-two);
+  // เปลี่ยนสี border ของ link ให้ตรงกับสีตัวอักษร
+  // สร้าง visual feedback ว่า link นี้คือ route ปัจจุบัน
+
   background-color: var(--dark-accent-two);
+  // เปลี่ยน background เป็น accent color ที่สอง (สีอ่อนกว่า primary)
+  // ทำให้ active link โดดเด่นกว่า inactive links
 }
 
 * {
+  // Universal selector: ใช้กับ element ทุกตัว (ภายใน scope ของ component นี้)
+
   input[type='text'] {
-    padding: 0.5rem;
-    border: 1px solid var(--dark-primary-one);
-    border-radius: 4px;
-    background-color: var(--dark-sect-bg-clr);
-    color: var(--dark-pri-text);
+    // Nested rule: styles สำหรับ text input ทุกตัวใน app
+    // ใช้ nested CSS syntax (SCSS/CSS nesting)
+
+    padding: 0.5rem 0.75rem;
+    // padding ด้านบน-ล่าง 0.5rem, ซ้าย-ขวา 0.75rem
+    // ให้ text ใน input มีระยะห่างจาก border พอดี
+
+    border: 1.5px solid light-dark(var(--light-accent-one), var(--dark-accent-one));
+    // border ขนาด 1.5px รูปแบบ solid
+    // light-dark(): CSS function เลือก color ตาม prefers-color-scheme:
+    //   light mode → var(--light-accent-one)
+    //   dark mode  → var(--dark-accent-one)
+
+    border-radius: 8px;
+    // มุมโค้ง 8px ให้ input ดูนุ่มนวลขึ้น (ไม่เหลี่ยมชัด)
+
+    background-color: light-dark(var(--light-sect-bg-clr), var(--dark-sect-bg-clr));
+    // background color ของ input ตาม color scheme:
+    //   light mode → var(--light-sect-bg-clr)
+    //   dark mode  → var(--dark-sect-bg-clr)
+
+    color: light-dark(var(--light-pri-text), var(--dark-pri-text));
+    // สีตัวอักษรใน input ตาม color scheme:
+    //   light mode → var(--light-pri-text)
+    //   dark mode  → var(--dark-pri-text)
+
     width: 100%;
+    // ให้ input ขยายเต็มความกว้าง container parent
+
+    box-sizing: border-box;
+    // รวม border และ padding เข้าใน width (ไม่ทำให้ input overflow)
+    // border-box: width = content + padding + border (แทน content-box ที่ width = content เท่านั้น)
+
+    font-size: 0.9375rem;
+    // ขนาดตัวอักษร 0.9375rem = 15px (เมื่อ root font-size = 16px)
+    // เล็กกว่า default 1rem นิดหน่อย ดูสะอาดขึ้น
+
+    font-family: inherit;
+    // รับ font จาก parent (ป้องกัน browser ใช้ default font สำหรับ input)
+
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+    // smooth transition เมื่อ border-color หรือ box-shadow เปลี่ยน
+    // 0.12s = เร็ว (120ms) ไม่รู้สึก lag แต่ smooth กว่า no-transition
+    // ease: animation ช้าตอนเริ่มและตอนจบ
+
+    &::placeholder {
+      // pseudo-element สำหรับ placeholder text
+
+      color: light-dark(var(--light-sec-text), var(--dark-sec-text));
+      // สี placeholder ตาม color scheme (secondary text color = เบากว่า primary)
+
+      opacity: 0.7;
+      // ทำให้ placeholder โปร่งใสนิดหน่อย (เบากว่า actual input text)
+    }
+
+    &:focus {
+      // styles เมื่อ input ถูก focus (user คลิกหรือ tab เข้ามา)
+
+      outline: none;
+      // ลบ default browser outline (เพราะเราสร้าง focus indicator เองด้วย box-shadow)
+
+      border-color: light-dark(var(--light-primary-one), var(--dark-primary-one));
+      // เปลี่ยน border เป็น primary color เมื่อ focus
+      // ชัดเจนขึ้นว่า input นี้กำลัง active อยู่
+
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dark-primary-one) 15%, transparent);
+      // focus ring: box-shadow แบบ glow รอบ input
+      // 0 0 = ไม่ขยับ X Y
+      // 0 = ไม่มี blur
+      // 3px = spread 3px รอบ input
+      // color-mix(): ผสม primary color 15% กับ transparent
+      // = สร้าง semi-transparent glow ด้วย primary color
+      // ทำให้ผู้ใช้รู้ว่า focus อยู่ที่ไหน (accessibility)
+    }
   }
 }

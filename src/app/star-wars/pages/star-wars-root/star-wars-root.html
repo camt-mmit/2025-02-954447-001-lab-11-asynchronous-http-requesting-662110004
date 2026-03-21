@@ -1,20 +1,39 @@
+<!-- Template ของ StarWarsRoot component -->
+<!-- แสดง navigation bar สำหรับเลือก People / Planets / Films -->
+
 <nav>
+  <!-- nav element เป็น semantic HTML บอกว่านี่คือ navigation section -->
+
   <ul class="app-cmp-nav">
+    <!-- รายการ navigation links -->
+    <!-- class "app-cmp-nav" กำหนด style ใน styles.scss เป็น flex row ของ buttons -->
+
     <li routerLinkActive="app-st-active">
+      <!-- routerLinkActive="app-st-active" เพิ่ม class "app-st-active" ให้ <li>
+          เมื่อ URL ปัจจุบันมี /people อยู่ด้วย -->
       <a routerLink="people" routerLinkActive="active">
+        <!-- routerLink="people" navigate ไป people (relative path = /star-wars/people) -->
+        <!-- routerLinkActive="active" เพิ่ม class "active" ให้ <a> เมื่อ active -->
         <span class="material-symbols-outlined">group</span>
+        <!-- Material Icon "group" = ไอคอนกลุ่มคน -->
         People
       </a>
     </li>
+
     <li routerLinkActive="app-st-active">
       <a routerLink="planets" routerLinkActive="active">
+        <!-- navigate ไป /star-wars/planets -->
         <span class="material-symbols-outlined">planet</span>
+        <!-- Material Icon "planet" = ไอคอนดาวเคราะห์ -->
         Planets
       </a>
     </li>
+
     <li routerLinkActive="app-st-active">
       <a routerLink="films" routerLinkActive="active">
+        <!-- navigate ไป /star-wars/films -->
         <span class="material-symbols-outlined">movie</span>
+        <!-- Material Icon "movie" = ไอคอนหนัง -->
         Films
       </a>
     </li>
@@ -22,3 +41,10 @@
 </nav>
 
 <router-outlet />
+<!-- จุดที่ Angular inject child page components (PeopleListPage, FilmsListPage, PlanetsListPage)
+    ตาม route ปัจจุบัน -->
+
+
+
+
+    

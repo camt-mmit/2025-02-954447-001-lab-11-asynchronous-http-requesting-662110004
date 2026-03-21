@@ -1,17 +1,28 @@
+<!-- Template ของ PersonViewPage -->
+<!-- แสดง header navigation และ person details -->
+
 <header>
+  <!-- ส่วนหัว: แสดงสถานะ loading/error และปุ่ม Back -->
+
   <nav class="_page-navigation">
     <span>
+      <!-- แสดงสถานะการโหลด -->
       @if (resource.error()) {
-      <b class="_status-warning">Error</b>
+        <b class="_status-warning">Error</b>
+        <!-- แสดง Error สีแดงเมื่อ API ล้มเหลว -->
       } @else if (resource.isLoading()) {
-      <b class="_status-loading">Loading</b>
+        <b class="_status-loading">Loading</b>
+        <!-- แสดง Loading พร้อม pulse animation ขณะรอข้อมูล -->
       }
     </span>
 
     <ul class="app-cmp-nav">
+      <!-- ปุ่ม Back -->
       <li>
         <button type="button" (click)="goBack()">
+          <!-- เรียก goBack() method เพื่อย้อนกลับใน browser history -->
           <i class="material-symbols-outlined">chevron_backward</i>
+          <!-- ไอคอนลูกศรซ้าย -->
           Back
         </button>
       </li>
@@ -20,7 +31,16 @@
 </header>
 
 @if (resource.hasValue()) {
-<app-person-view [data]="resource.value()" [moduleRoute]="moduleRoute" />
+  <!-- ถ้าข้อมูลมาแล้ว แสดง PersonView component -->
+  <app-person-view [data]="resource.value()" [moduleRoute]="moduleRoute" />
+  <!-- [data] ส่ง Person object ที่ได้จาก API -->
+  <!-- [moduleRoute] ส่ง ActivatedRoute ของ module root เพื่อ relative navigation -->
+
 } @else if (resource.error(); as error) {
-<p class="_error-message">{{ error.message }}</p>
+  <!-- ถ้า error แสดงข้อความ -->
+  <p class="_error-message">{{ error.message }}</p>
 }
+
+
+
+

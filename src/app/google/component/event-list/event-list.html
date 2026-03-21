@@ -1,0 +1,57 @@
+<!-- Template ของ EventsList component -->
+<!-- แสดง events เป็น <details> collapsible list -->
+
+@if (data().length > 0) {
+<!-- ตรวจสอบว่ามี events อย่างน้อย 1 รายการก่อนแสดง list -->
+<!-- data() เรียกค่าจาก signal (ต้องใส่ parentheses) -->
+
+<ul class="_data-list">
+  <!-- unordered list สำหรับแสดง events -->
+
+  @for (item of data(); track item) {
+  <!-- วนลูปผ่าน events array ทุกตัว -->
+  <!-- track item: ใช้ object reference เป็น tracking key สำหรับ DOM reconciliation -->
+
+  <li>
+    <!-- แต่ละ list item แทน 1 event -->
+
+    <details class="_details">
+      <!-- <details> HTML element: collapsible section (expand/collapse ได้) -->
+      <!-- ผู้ใช้คลิก <summary> เพื่อ expand ดู description -->
+
+      <summary>
+        <!-- <summary> คือส่วนหัวที่แสดงเสมอ (ก่อน expand) -->
+
+        <span>{{ item.summary }}</span><br />
+        <!-- แสดงชื่อ event (summary field ของ Google Calendar Event) -->
+        <!-- <br /> ขึ้นบรรทัดใหม่ก่อนแสดงเวลา -->
+
+        <small>{{ item.start | extractNestedDate | date: 'medium' }}</small>
+        <!-- item.start: NestedDate object (NestedDateTime หรือ NestedDateOnly) -->
+        <!-- | extractNestedDate: custom pipe แปลง NestedDate → plain date/datetime string -->
+        <!-- | date: 'medium': Angular DatePipe format เป็น "Mar 16, 2026, 3:00 PM" -->
+        <!-- <small>: แสดงเวลาเริ่มต้น event ด้วย font เล็กลง -->
+      </summary>
+
+      <dl>
+        <!-- definition list สำหรับแสดง key-value pairs -->
+
+        <dt>Description</dt>
+        <!-- term/label: "Description" -->
+
+        <dd [innerHTML]="item.description"></dd>
+        <!-- [innerHTML]: bind HTML content โดยตรง (Google Calendar description อาจมี HTML tags) -->
+        <!-- item.description: เนื้อหาของ event (อาจมี HTML formatting) -->
+        <!-- หมายเหตุ: การใช้ innerHTML มีความเสี่ยง XSS ถ้าข้อมูลมาจาก untrusted source -->
+        <!-- แต่ข้อมูล description มาจาก Google Calendar API ของตัวผู้ใช้เองจึงถือว่า safe -->
+      </dl>
+    </details>
+  </li>
+  }
+</ul>
+} @else {
+<!-- ถ้าไม่มี events เลย -->
+
+<p class="_empty-message">Not Found!!</p>
+<!-- แสดงข้อความว่าไม่พบข้อมูล -->
+}

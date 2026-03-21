@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// ── Loading / not-authenticated states ──────────────────────────────
+._page-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+  margin: 0;
+}
+
+// ── Google Sign-In button (official gsi-material-button style) ──────
+.gsi-material-button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  box-sizing: border-box;
+  color: #3c4043;
+  cursor: pointer;
+  font-family: 'Google Sans', 'Roboto', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  height: 48px;
+  letter-spacing: 0.02em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 18px;
+  position: relative;
+  text-align: center;
+  transition:
+    background-color 0.218s ease,
+    border-color 0.218s ease,
+    box-shadow 0.218s ease;
+  white-space: nowrap;
+  min-width: 200px;
+
+  .gsi-material-button-state {
+    -webkit-transition: opacity 0.218s ease;
+    transition: opacity 0.218s ease;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background-color: #303030;
+    border-radius: inherit;
+  }
+
+  .gsi-material-button-content-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 100%;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .gsi-material-button-icon {
+    height: 20px;
+    margin-right: 0;
+    min-width: 20px;
+    width: 20px;
+    flex-shrink: 0;
+
+    svg {
+      display: block;
+      height: 20px;
+      width: 20px;
+    }
+  }
+
+  .gsi-material-button-contents {
+    flex-grow: 1;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+  }
+
+  &:hover {
+    border-color: #d2e3fc;
+    background-color: #f8faff;
+    box-shadow: 0 2px 8px rgba(66, 133, 244, 0.2);
+
+    .gsi-material-button-state {
+      background-color: #303030;
+      opacity: 0.04;
+    }
+  }
+
+  &:active {
+    background-color: #e8eef7;
+    border-color: #4285f4;
+    box-shadow: 0 2px 4px rgba(66, 133, 244, 0.3);
+  }
+}

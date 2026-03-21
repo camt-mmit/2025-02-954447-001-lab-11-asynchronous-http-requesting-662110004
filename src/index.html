@@ -1,18 +1,38 @@
 <!doctype html>
+<!-- ประกาศว่านี่คือเอกสาร HTML5 มาตรฐาน ต้องมีทุก HTML file -->
+
 <html lang="en">
+<!-- เปิด tag html และกำหนดภาษาเป็น English เพื่อให้ screen reader และ SEO ทำงานถูกต้อง -->
 
 <head>
+  <!-- ส่วนหัวของเอกสาร ไม่แสดงผลบนหน้าจอ แต่มีข้อมูล metadata สำคัญ -->
+
   <meta charset="utf-8">
+  <!-- กำหนด character encoding เป็น UTF-8 รองรับภาษาไทยและภาษาต่างๆ ทั่วโลก -->
+
   <title>Week11</title>
+  <!-- ชื่อที่แสดงบน tab ของ browser และ bookmark -->
+
   <base href="/">
+  <!-- กำหนด base URL สำหรับ Angular Router ให้ routing ทำงานจาก root path "/" -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ทำให้หน้าเว็บ responsive บนมือถือ width=device-width ให้กว้างเท่าหน้าจอ initial-scale=1 ไม่ zoom ตอนเปิด -->
+
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- กำหนด favicon (ไอคอนเล็กๆ บน tab) เป็นไฟล์ favicon.ico -->
+
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <!-- โหลด Material Symbols font จาก Google CDN เพื่อใช้ icon ต่างๆ เช่น rocket_launch, group, movie -->
 
 </head>
 
 <body>
+  <!-- เนื้อหาหลักของหน้าเว็บ -->
+
   <app-root></app-root>
+  <!-- Angular custom element - เป็น selector ของ component หลัก (App class) -->
+  <!-- Angular จะ render โปรแกรมทั้งหมดลงใน element นี้ -->
 </body>
 
 </html>

@@ -1,38 +1,79 @@
+<!-- Template ของ PeopleListPage -->
+<!-- แสดง search form, pagination nav, และ list ของ People -->
+
 <header>
+  <!-- ส่วนหัว: search form -->
+
   <form (submit)="$event.preventDefault()" (submit)="onSearch()">
+    <!-- form event:
+        1. $event.preventDefault() ป้องกัน default form submission (reload หน้า)
+        2. onSearch() เรียก method ใน component เพื่อ navigate พร้อม query params -->
+
     <fieldset [disabled]="form().disabled()" class="_search-fieldset">
+      <!-- [disabled] binding: disable fieldset ทั้งชุดขณะ loading -->
+      <!-- class "_search-fieldset" กำหนด style ใน styles.scss -->
+
       <input type="text" [formField]="form.search" placeholder="Search" aria-label="Search" />
+      <!-- [formField]="form.search" directive ผูก input กับ form signal -->
+      <!-- ค่าจะ sync กับ form.search().value() อัตโนมัติ -->
 
       <button type="button" class="app-cmp-button app-cl-warn" (click)="clearSearch()">
+        <!-- ปุ่มล้าง search type="button" ไม่ submit form -->
+        <!-- class "app-cl-warn" ทำให้ปุ่มมีสีแดง (warning color) -->
         <i class="material-symbols-outlined">close</i>
+        <!-- Material Icon "close" = ไอคอน X -->
       </button>
     </fieldset>
   </form>
 
+  <!-- Pagination Navigation -->
   <nav class="_page-navigation">
+    <!-- class "_page-navigation" กำหนด style ใน styles.scss เป็น flex row -->
+
     <span>
+      <!-- ส่วนแสดงสถานะ: จำนวน items และ page ปัจจุบัน -->
+
       @if (resource.hasValue()) {
-      <b>No. of items: </b><span class="app-cl-number">{{ resource.value().count | number }}</span>
+        <!-- ถ้า API response มาแล้ว แสดงจำนวน items -->
+        <b>No. of items: </b><span class="app-cl-number">{{ resource.value().count | number }}</span>
       } @else if (resource.error()) {
-      <b class="_status-warning">Error</b>
+        <!-- ถ้า API error แสดงข้อความ Error สีแดง -->
+        <b class="_status-warning">Error</b>
       } @else if (resource.isLoading()) {
-      <b class="_status-loading">Loading</b>
+        <!-- ถ้ากำลังโหลด แสดง Loading พร้อม animation -->
+        <b class="_status-loading">Loading</b>
       }
+
       <b> | Page: </b><span class="app-cl-number">{{ currentPage() | number }}</span>
+      <!-- แสดงหน้าปัจจุบันเสมอ -->
     </span>
 
     <ul class="app-cmp-nav">
+      <!-- ปุ่ม Previous/Next page -->
+
       <li>
+        <!-- previousPage() === null → routerLink="null" → ปุ่ม disabled ไม่ navigate -->
+        <!-- previousPage() === '1' → ลบ page param ออก (URL สะอาดกว่า) -->
+        <!-- queryParamsHandling="merge" รวม query params เดิม (เช่น ?search=luke) -->
         <a [routerLink]="previousPage() ? [] : null"
-          [queryParams]="previousPage() === '1' ? { page: null } : { page: previousPage() }" queryParamsHandling="merge"
-          replaceUrl aria-label="Previous Page">
+          [queryParams]="previousPage() === '1' ? { page: null } : { page: previousPage() }"
+          queryParamsHandling="merge"
+          replaceUrl
+          aria-label="Previous Page">
           <i class="material-symbols-outlined">chevron_backward</i>
+          <!-- ไอคอนลูกศรซ้าย -->
         </a>
       </li>
+
       <li>
-        <a [routerLink]="nextPage() ? [] : null" [queryParams]="{ page: nextPage() }" queryParamsHandling="merge"
-          replaceUrl aria-label="Next Page">
+        <!-- nextPage() === null → ปุ่ม disabled -->
+        <a [routerLink]="nextPage() ? [] : null"
+          [queryParams]="{ page: nextPage() }"
+          queryParamsHandling="merge"
+          replaceUrl
+          aria-label="Next Page">
           <i class="material-symbols-outlined">chevron_forward</i>
+          <!-- ไอคอนลูกศรขวา -->
         </a>
       </li>
     </ul>
@@ -40,7 +81,10 @@
 </header>
 
 @if (resource.hasValue()) {
-<app-people-list [data]="resource.value().results" />
+  <!-- ถ้า resource มีค่า แสดง list -->
+  <!-- ส่ง array ของ people เป็น input ให้ PeopleList component -->
+  <app-people-list [data]="resource.value().results" />
 } @else if (resource.error(); as error) {
-<p class="_error-message">{{ error.message }}</p>
+  <!-- ถ้า error เก็บ error object ใน variable "error" -->
+  <p class="_error-message">{{ error.message }}</p>
 }

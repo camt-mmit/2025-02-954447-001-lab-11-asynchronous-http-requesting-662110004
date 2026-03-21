@@ -1,0 +1,95 @@
+<!-- Template ของ EventFieldTree component -->
+<!-- แสดง form fields สำหรับ Google Calendar Event: summary, description, allDay, start, end -->
+<!-- ใช้ Angular Forms Signals [formField] directive แทน ngModel หรือ formControlName -->
+
+<fieldset [disabled]="fieldTree()().disabled()">
+  <!-- <fieldset> ครอบ form fields ทั้งหมด -->
+  <!-- [disabled]: bind disabled state จาก form signal -->
+  <!-- fieldTree() → เรียก input signal เพื่อได้ FieldTree object -->
+  <!-- fieldTree()() → เรียก FieldTree เพื่อได้ form signal ของ root -->
+  <!-- .disabled() → คืน boolean: true ขณะ submitting (ป้องกัน double submit) -->
+
+  <ng-content select="legend" />
+  <!-- ng-content slot แบบ targeted: แทรก <legend> ที่ parent ส่งมา (ถ้ามี) -->
+  <!-- เช่น <app-event-field-tree><legend>Create Event</legend></app-event-field-tree> -->
+
+  <div class="_data-form">
+    <!-- container สำหรับ summary และ description fields -->
+
+    <label>
+      <b>Summary</b>
+      <!-- label ของ field: "Summary" = ชื่อ event -->
+      <input type="text" [formField]="fieldTree().summary" />
+      <!-- [formField]="fieldTree().summary": bind FormFieldSignal<string> เข้ากับ input -->
+      <!-- FormField directive จัดการ two-way binding, validation state, และ disabled state ให้อัตโนมัติ -->
+      <!-- fieldTree().summary คือ form signal ของ summary field -->
+    </label>
+
+    <label>
+      <b>Description</b>
+      <!-- label ของ field: "Description" = รายละเอียด event -->
+      <textarea [formField]="fieldTree().description" rows="5"></textarea>
+      <!-- <textarea> สำหรับข้อความหลายบรรทัด -->
+      <!-- [formField]="fieldTree().description": bind FormFieldSignal<string> ให้ textarea -->
+      <!-- rows="5": ความสูง textarea 5 บรรทัด -->
+    </label>
+  </div>
+
+  <fieldset class="_data-form">
+    <!-- nested fieldset สำหรับ date/time section -->
+    <!-- ใช้ <fieldset> เพื่อจัดกลุ่ม date fields เข้าด้วยกัน -->
+
+    <legend>
+      <!-- legend ของ nested fieldset = header ที่แสดงเหนือ border -->
+      <label>
+        <input type="checkbox" [formField]="fieldTree().allDay" />
+        <!-- checkbox สำหรับ toggle "All Day" event -->
+        <!-- [formField]="fieldTree().allDay": bind FormFieldSignal<boolean> ให้ checkbox -->
+        <!-- เมื่อ check → allDay = true → แสดง date input (ไม่มีเวลา) -->
+        <!-- เมื่อ uncheck → allDay = false → แสดง datetime-local input (มีเวลา) -->
+        <b>All Day</b>
+        <!-- text label ข้าง checkbox -->
+      </label>
+    </legend>
+
+    @if (fieldTree().allDay().value()) {
+    <!-- ตรวจสอบค่า allDay signal: ถ้า true = เป็น All Day event -->
+    <!-- fieldTree().allDay → FormFieldSignal<boolean> -->
+    <!-- fieldTree().allDay() → เรียก signal เพื่อได้ field state object -->
+    <!-- .value() → คืน boolean value ปัจจุบัน -->
+
+    <label>
+      <b>Start</b>
+      <input type="date" [formField]="fieldTree().startDateTime" />
+      <!-- type="date": input แบบ date เท่านั้น (YYYY-MM-DD) ไม่มีเวลา -->
+      <!-- [formField]="fieldTree().startDateTime": bind ค่า start date -->
+    </label>
+
+    <label>
+      <b>End</b>
+      <input type="date" [formField]="fieldTree().endDateTime" />
+      <!-- type="date": end date ของ All Day event -->
+    </label>
+
+    } @else {
+    <!-- ถ้า allDay = false = event ที่มีเวลาเริ่มต้น-สิ้นสุดชัดเจน -->
+    <label>
+      <b>Start</b>
+      <input type="datetime-local" [formField]="fieldTree().startDateTime" />
+      <!-- type="datetime-local": input แบบ datetime (YYYY-MM-DDTHH:MM) -->
+      <!-- แสดงทั้งวันที่และเวลาในหน้าต่าง picker เดียว -->
+    </label>
+
+    <label>
+      <b>End</b>
+      <input type="datetime-local" [formField]="fieldTree().endDateTime" />
+      <!-- type="datetime-local": end datetime ของ event -->
+    </label>
+    }
+  </fieldset>
+
+  <ng-content />
+  <!-- default ng-content slot: แทรก children อื่นๆ ที่ parent ส่งมา -->
+  <!-- เช่น form action bar (Save/Cancel buttons) หรือ error list -->
+  <!-- ทำให้ component นี้ flexible ใช้ได้กับทั้ง insert และ edit pages -->
+</fieldset>

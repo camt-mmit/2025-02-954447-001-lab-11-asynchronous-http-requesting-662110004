@@ -1,4 +1,9 @@
+// ไฟล์นี้คือ Page component สำหรับแสดงรายการดาวเคราะห์ (Planets) จาก Star Wars API
+// โครงสร้างเหมือนกับ PeopleListPage และ FilmsListPage
+
 import { DecimalPipe } from '@angular/common';
+// DecimalPipe สำหรับ format ตัวเลข
+
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,21 +12,34 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
+
 import { disabled, form, submit } from '@angular/forms/signals';
+// ไม่ import FormField เพราะ PlanetsListPage ไม่ได้ใช้ใน template ตรงๆ
+
 import { Router, RouterLink } from '@angular/router';
-import { PlanetsList } from '../../components/planets-list/planets-list'; // Import Component ที่เราเพิ่งแก้
-import { planetsListResource, purnEmptyProperties } from '../../helpers'; // Import resource ที่เพิ่งเพิ่ม
+
+import { PlanetsList } from '../../components/planets-list/planets-list';
+// Component แสดงรายการดาวเคราะห์
+
+import { planetsListResource, purnEmptyProperties } from '../../helpers';
+// planetsListResource - Angular httpResource สำหรับ Planets API
 
 @Component({
   selector: 'app-planets-list-page',
   imports: [PlanetsList, RouterLink, DecimalPipe],
-  templateUrl: './planets-list-page.html', // ใช้ template เดียวกับ People หรือสร้างใหม่ก็ได้ แต่ในที่นี้จะแยกไฟล์ให้ชัดเจน
+  // PlanetsListPage ไม่ใช้ FormField ใน imports (ดู template)
+  templateUrl: './planets-list-page.html',
   styleUrls: ['./planets-list-page.scss'],
+  // styleUrls (plural) เพราะ import หลายไฟล์ได้
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanetsListPage {
+
   readonly search = input<string>();
+  // รับ query param ?search=... จาก URL
+
   readonly page = input<string>();
+  // รับ query param ?page=...
 
   protected readonly params = computed(
     () =>
@@ -31,12 +49,14 @@ export class PlanetsListPage {
       }) as const,
   );
 
-  // เรียกใช้ planetsListResource แทน
   protected readonly resource = planetsListResource(() =>
     purnEmptyProperties(this.params()),
+    // ลบ property ว่างก่อนส่งให้ API
   ).asReadonly();
 
-  protected readonly currentPage = computed(() => +(this.params().page ? this.params().page : '1'));
+  protected readonly currentPage = computed(() =>
+    +(this.params().page ? this.params().page : '1')
+  );
 
   protected readonly previousPage = computed(() =>
     this.resource.hasValue() && this.resource.value().previous
@@ -54,6 +74,7 @@ export class PlanetsListPage {
     linkedSignal(() => ({ search: this.params().search }) as const),
     (path) => {
       disabled(path, () => this.resource.isLoading());
+      // disable form ขณะ API loading
     },
   );
 

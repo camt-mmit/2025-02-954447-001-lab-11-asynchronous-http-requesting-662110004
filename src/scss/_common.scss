@@ -1,17 +1,42 @@
+// ไฟล์นี้ประกาศ SCSS mixins พื้นฐานที่ใช้ร่วมกันทั่วทั้ง project
+// ไฟล์นี้เป็น partial (ขึ้นต้นด้วย _) = ถูก @use ในไฟล์อื่น ไม่ compile เป็น CSS ตัวเอง
+// ใช้ใน _data.scss และ _message.scss
+
 @mixin set-block() {
+  // mixin สำหรับ reset element ให้เป็น block layout ที่สะอาด
+  // ลบ margin, padding, border เริ่มต้นที่ browser กำหนด
+
   box-sizing: border-box;
+  // ทำให้ width/height รวม padding และ border ด้วย
+  // ป้องกัน element overflow เนื่องจาก padding
+
   display: block;
+  // แสดงผลเป็น block element (ขึ้นบรรทัดใหม่, กว้างเต็ม container)
 
   margin: 0px;
+  // ลบ margin ทุกด้าน (browser มักกำหนด margin เริ่มต้นให้ h1-h6, p, ul ฯลฯ)
+
   padding: 0px;
+  // ลบ padding ทุกด้าน
 
   border: none;
+  // ลบ border เริ่มต้น (fieldset, button มี border โดย default)
 }
 
 @mixin layout-block() {
+  // mixin สำหรับ apply set-block() ผ่าน CSS @layer
+  // ใช้ @layer เพื่อลด specificity ให้ override ได้ง่าย
+
   @layer {
+    // สร้าง anonymous CSS layer (ชื่อไม่กำหนด)
+    // styles ใน @layer มี specificity ต่ำกว่า unlayered styles
+    // ทำให้ component styles สามารถ override layout-block() ได้ง่าย
+
     & {
+      // & คือ parent selector (selector ของ element ที่ use mixin นี้)
+
       @include set-block();
+      // apply set-block() ใน layer นี้
     }
   }
 }

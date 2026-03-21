@@ -1,0 +1,72 @@
+<!-- Template ของ EventsListPage -->
+<!-- แสดง search form, รายการ events, และ infinite scroll trigger -->
+
+<header>
+  <nav>
+    <ul class="app-cmp-nav app-cl-filled _action-links">
+      <!-- Navigation action: ปุ่มสร้าง event ใหม่ -->
+      <li>
+        <a routerLink="insert">
+          <!-- navigate ไป /google/events/insert -->
+          <i class="material-symbols-outlined">add_box</i>
+          <!-- Material Icon "add_box" = ไอคอนบวกในกรอบ -->
+          Event
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <form (submit)="$event.preventDefault()" (submit)="onSearch()">
+    <!-- search form: ป้องกัน default submit และเรียก onSearch() -->
+    <fieldset [disabled]="form().disabled()" class="_search-fieldset">
+      <input type="text" [formField]="form.q" placeholder="Search" aria-label="Search" />
+      <!-- ผูก input กับ form.q signal -->
+      <button type="button" class="app-cmp-button app-cl-warn" (click)="clearSearch()">
+        <i class="material-symbols-outlined">close</i>
+      </button>
+    </fieldset>
+  </form>
+</header>
+
+@if (items(); as items) {
+  <!-- ถ้ามี items (อาจเป็นค่าเดิมขณะ load more) แสดง events list -->
+  <app-events-list [data]="items" />
+  <!-- ส่ง accumulated events array ให้ EventsList component -->
+}
+
+@if (resource.hasValue()) {
+  @if (resource.value().nextPageToken; as nextPageToken) {
+    <!-- ถ้ามี nextPageToken = ยังมีหน้าถัดไป แสดง load trigger -->
+
+    @defer (on viewport) {
+      <!-- @defer on viewport: โหลด component เฉพาะเมื่อ user scroll มาเห็น -->
+      <!-- ทำ infinite scroll: เมื่อ LoadTrigger visible จะเรียก getMore() -->
+      <app-load-trigger (visible)="getMore(nextPageToken)" />
+      <!-- (visible) event emitted เมื่อ component ถูก render -->
+      <!-- getMore(nextPageToken) โหลด events หน้าถัดไป -->
+    } @placeholder {
+      <!-- แสดงก่อนที่ @defer จะโหลด component จริง -->
+      <p class="_status-container">
+        <b>Load more events</b>
+      </p>
+    }
+
+  } @else {
+    <!-- ไม่มี nextPageToken = events หมดแล้ว -->
+    <hr />
+    <p class="_status-container">
+      <b>No more events</b>
+    </p>
+  }
+
+} @else if (resource.error(); as error) {
+  <!-- API error -->
+  <p class="_error-container">
+    <b class="_status-warning">{{ error.message }}</b>
+  </p>
+} @else if (resource.isLoading()) {
+  <!-- กำลังโหลด -->
+  <p class="_status-container">
+    <b class="_status-loading">Loading</b>
+  </p>
+}

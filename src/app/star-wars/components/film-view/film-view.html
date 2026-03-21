@@ -1,63 +1,80 @@
+<!-- Template ของ FilmView component -->
+<!-- แสดงรายละเอียด Film ในรูปแบบ definition list -->
+
 <hr />
+
 <dl class="_data-view">
+
   <dt>Title</dt>
   <dd>{{ data().title }}</dd>
+  <!-- ชื่อหนัง เช่น "A New Hope" -->
 
   <dt>Episode ID</dt>
   <dd>{{ data().episode_id }}</dd>
+  <!-- หมายเลข episode เช่น 4 -->
 
   <dt>Director</dt>
   <dd>{{ data().director }}</dd>
+  <!-- ชื่อผู้กำกับ -->
 
   <dt>Producer</dt>
   <dd>{{ data().producer }}</dd>
+  <!-- ชื่อผู้ผลิต (หลายคนคั่นด้วยจุลภาค) -->
 
   <dt>Release Date</dt>
   <dd>{{ data().release_date | date }}</dd>
+  <!-- format วันที่ด้วย DatePipe -->
 
   <dt>Opening Crawl</dt>
-  <dd
-    style="white-space: pre-wrap; font-family: monospace; line-height: 1.5; background-color: #222; color: #ffe81f; padding: 1rem; border-radius: 4px;">
+  <dd style="white-space: pre-wrap; font-family: monospace; line-height: 1.5; background-color: #222; color: #ffe81f; padding: 1rem; border-radius: 4px;">
     {{ data().opening_crawl }}
+    <!-- แสดง opening crawl text พร้อม Star Wars styling (สีเหลืองบนพื้นดำ) -->
+    <!-- white-space: pre-wrap ให้ขึ้นบรรทัดใหม่ตามต้นฉบับ -->
   </dd>
 
   <dt>Characters</dt>
   <dd>
     @if (charactersResource.hasValue()) {
-    @if (charactersResource.value().length > 0) {
-    <ul>
-      @for (person of charactersResource.value(); track person.url) {
-      <li>
-        <a [routerLink]="['people', person.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          person.name }}</a>
-      </li>
+      @if (charactersResource.value().length > 0) {
+        <ul>
+          @for (person of charactersResource.value(); track person.url) {
+            <!-- วนลูปผ่าน Person array ที่ fetch มา -->
+            <li>
+              <a [routerLink]="['people', person.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+                {{ person.name }}
+                <!-- link ไปยัง person detail page -->
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <span>None</span>
       }
-    </ul>
-    } @else {
-    <span>None</span>
-    }
     } @else if (charactersResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
   <dt>Planets</dt>
   <dd>
     @if (planetsResource.hasValue()) {
-    @if (planetsResource.value().length > 0) {
-    <ul>
-      @for (planet of planetsResource.value(); track planet.url) {
-      <li>
-        <a [routerLink]="['planets', planet.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          planet.name }}</a>
-      </li>
+      @if (planetsResource.value().length > 0) {
+        <ul>
+          @for (planet of planetsResource.value(); track planet.url) {
+            <!-- วนลูปผ่าน Planet array ที่ fetch มา -->
+            <li>
+              <a [routerLink]="['planets', planet.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+                {{ planet.name }}
+                <!-- link ไปยัง planet detail page -->
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <span>None</span>
       }
-    </ul>
-    } @else {
-    <span>None</span>
-    }
     } @else if (planetsResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
@@ -67,4 +84,5 @@
   <dt>Edited</dt>
   <dd>{{ data().edited | date }}</dd>
 </dl>
+
 <hr />

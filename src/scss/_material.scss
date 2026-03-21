@@ -1,41 +1,98 @@
+// ไฟล์นี้ประกาศ SCSS utilities สำหรับ Google Material Symbols font
+// Material Symbols เป็น icon font ที่ customizable ด้วย font-variation-settings
+// ไฟล์นี้เป็น partial (@use ในไฟล์อื่น)
+
 @use 'sass:string';
+// นำเข้า SCSS built-in module string (ใช้สำหรับ string operations ใน SCSS)
+// ในไฟล์นี้ใช้ใน @function appearance()
 
 @function appearance($FILL: 0, $wght: 400, $GRAD: 0, $opsz: 24) {
+  // SCSS function สร้าง font-variation-settings string สำหรับ Material Symbols
+  // Parameter:
+  //   $FILL: 0 or 1 — filled (1) หรือ outlined (0) icon style
+  //   $wght: 100–700 — น้ำหนักเส้น (stroke weight) ของ icon
+  //   $GRAD: -50 to 200 — grade (ความเข้มของเส้น ไม่ส่งผลต่อ layout)
+  //   $opsz: 20–48 — optical size (ขนาดที่เหมาะสมสำหรับ display)
+
   @return "'FILL' #{$FILL}, 'wght' #{$wght}, 'GRAD' #{$GRAD}, 'opsz' #{$opsz}";
+  // สร้าง string ที่ใช้กับ font-variation-settings CSS property
+  // ตัวอย่าง: appearance(1, 600, 0, 24) → "'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24"
+  // #{} คือ SCSS interpolation syntax สำหรับแทรกค่า variable ลงใน string
 }
 
 @mixin set-symbol() {
+  // mixin ตั้งค่า font properties สำหรับ Material Symbols icon
+  // apply ให้ element แสดง icon จาก Material Symbols font อย่างถูกต้อง
+
   @layer {
+    // anonymous CSS layer เพื่อลด specificity
     & {
       --_icon-variantion: var(--app-icon-variation);
+      // custom property ภายใน (--_: convention สำหรับ private property)
+      // รับค่าจาก --app-icon-variation ที่กำหนดใน :root
     }
   }
 
   font-family: 'Material Symbols Outlined';
+  // ใช้ Material Symbols Outlined font (โหลดจาก Google Fonts ใน index.html)
+
   font-weight: normal;
+  // font weight ปกติ (icon weight ควบคุมผ่าน font-variation-settings แทน)
+
   font-style: normal;
+  // ไม่ italic
+
   letter-spacing: normal;
+  // ระยะห่างระหว่างตัวอักษรปกติ (icon เป็น single character ไม่มีผล)
+
   text-transform: none;
+  // ไม่ uppercase/lowercase icon text
+
   white-space: nowrap;
+  // ไม่ wrap icon text (icon ควรอยู่ในบรรทัดเดียว)
+
   word-wrap: normal;
+  // ไม่ break word ของ icon
+
   direction: ltr;
+  // icon เขียนจากซ้ายไปขวาเสมอ (ไม่ขึ้นกับ locale ของ page)
 
   -webkit-font-feature-settings: 'liga';
   -moz-font-feature-settings: 'liga';
   font-feature-settings: 'liga';
+  // เปิด ligature feature สำหรับ icon font
+  // ligature ทำให้ browser แปลง text เป็น icon character โดยอัตโนมัติ
+  // เช่น "home" → แสดงไอคอนบ้าน
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-smooth: antialiased;
   text-rendering: optimizeLegibility;
+  // ปรับความคมชัดของ icon บนทุก OS:
+  //   antialiased: smooth เส้นบน macOS/Windows
+  //   grayscale: ปรับสำหรับ macOS Retina display
+  //   optimizeLegibility: ให้ browser optimize rendering สำหรับ legibility
 
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
+  // ค่าเริ่มต้นของ icon variation:
+  //   FILL 0: outlined style (ไม่ filled)
+  //   wght 400: น้ำหนักปกติ
+  //   GRAD 0: grade ปกติ
+  //   opsz 24: optical size 24px
+
   font-size: 1.05rem;
+  // ขนาด icon เล็กน้อยกว่า 1rem เพื่อให้ดูสมดุลกับ text
+
   line-height: 1;
+  // line-height 1 ทำให้ icon สูงเท่ากับ font-size ไม่มีช่องว่างบน-ล่าง
+
   display: inline-block;
+  // inline-block: icon อยู่ใน flow ของ text แต่ scale ได้ตาม font-size
+
   vertical-align: middle;
+  // จัดตำแหน่ง icon ให้อยู่กลาง vertical ของ text line
 }

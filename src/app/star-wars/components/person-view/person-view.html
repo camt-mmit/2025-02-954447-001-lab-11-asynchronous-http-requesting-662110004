@@ -1,10 +1,21 @@
+<!-- Template ของ PersonView component -->
+<!-- แสดงข้อมูล Person ในรูปแบบ definition list (dl/dt/dd) -->
+<!-- แสดง homeworld และ films ด้วย 3 วิธีเพื่อ demo -->
+
 <hr />
+<!-- เส้นแบ่งบน -->
+
 <dl class="_data-view">
+  <!-- dl = definition list ใช้แสดง key-value pairs -->
+  <!-- class "_data-view" กำหนด style เป็น 2-column grid (label | value) -->
+
   <dt>Name</dt>
   <dd>{{ data().name }}</dd>
+  <!-- แสดงชื่อ เช่น "Luke Skywalker" -->
 
   <dt>Birth Year</dt>
   <dd>{{ data().birth_year }}</dd>
+  <!-- เช่น "19BBY" (Before Battle of Yavin) -->
 
   <dt>Eye Color</dt>
   <dd>{{ data().eye_color }}</dd>
@@ -24,89 +35,107 @@
   <dt>Skin Color</dt>
   <dd>{{ data().skin_color }}</dd>
 
+  <!-- วิธีที่ 1: Homeworld ด้วย async pipe -->
   <dt>Homeworld (async)</dt>
   <dd>
     @if (asyncData().homeworld$ | async; as homeworld) {
-    @if (homeworld) {
-    <a [routerLink]="['planets', homeworld.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-      homeworld.name }}</a>
-    }
+      <!-- | async unwrap Promise<Planet> และเก็บผลใน "homeworld" -->
+      @if (homeworld) {
+        <a [routerLink]="['planets', homeworld.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+          {{ homeworld.name }}
+        </a>
+        <!-- link ไปยัง planet detail page โดย navigate relative ถึง module root -->
+      }
     } @else {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
+  <!-- วิธีที่ 2: Homeworld ด้วย httpResource (signal-based) -->
   <dt>Homeworld (resource)</dt>
   <dd>
     @if (homeworldResource.hasValue()) {
-    <a [routerLink]="['planets', homeworldResource.value().url | extractId]" [relativeTo]="moduleRoute()"
-      class="app-cmp-link">{{ homeworldResource.value().name }}</a>
+      <a [routerLink]="['planets', homeworldResource.value().url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+        {{ homeworldResource.value().name }}
+      </a>
     } @else if (homeworldResource.error(); as error) {
-    <span class="_status-warning">{{ error.message }}</span>
+      <span class="_status-warning">{{ error.message }}</span>
     } @else if (homeworldResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
+  <!-- วิธีที่ 1: Films ด้วย async pipe (parallel fetch) -->
   <dt>Films (async)</dt>
   <dd>
     <ul>
       @for (film$ of asyncData().films; track film$) {
-      @if (film$ | async; as film) {
-      <li>
-        <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          film.title }}</a>
-      </li>
-      } @else {
-      <li>
-        <span class="_status-loading">Loading</span>
-      </li>
-      }
+        <!-- วนลูปผ่าน array ของ Promise<Film> -->
+        @if (film$ | async; as film) {
+          <!-- | async unwrap แต่ละ Promise และเก็บผลใน "film" -->
+          <li>
+            <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+              {{ film.title }}
+            </a>
+          </li>
+        } @else {
+          <li><span class="_status-loading">Loading</span></li>
+        }
       }
     </ul>
   </dd>
 
+  <!-- วิธีที่ 2: Films ด้วย resource() (Promise.all parallel fetch) -->
   <dt>Films (resource)</dt>
   <dd>
     @if (filmsResource.hasValue()) {
-    <ul>
-      @for (film of filmsResource.value(); track film) {
-      <li>
-        <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">{{
-          film.title }}</a>
-      </li>
-      }
-    </ul>
+      <!-- filmsResource.value() คือ Film[] ที่ fetch ทุกอันพร้อมกัน -->
+      <ul>
+        @for (film of filmsResource.value(); track film) {
+          <li>
+            <a [routerLink]="['films', film.url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+              {{ film.title }}
+            </a>
+          </li>
+        }
+      </ul>
     } @else if (filmsResource.error(); as error) {
-    <span class="_status-warning">{{ error.message }}</span>
+      <span class="_status-warning">{{ error.message }}</span>
     } @else if (filmsResource.isLoading()) {
-    <span class="_status-loading">Loading</span>
+      <span class="_status-loading">Loading</span>
     }
   </dd>
 
+  <!-- วิธีที่ 3: Films ด้วย form signals + metadata (advanced) -->
   <dt>Films (form)</dt>
   <dd>
     <ul>
       @for (filmFieldTree of filmsForm; track filmFieldTree) {
-      @let filmResource = filmFieldTree().metadata(filmResourceKey)!;
-      <li>
-        @if (filmResource.hasValue()) {
-        <a [routerLink]="['films', filmResource.value().url | extractId]" [relativeTo]="moduleRoute()"
-          class="app-cmp-link">{{ filmResource.value().title }}</a>
-        } @else if (filmResource.error(); as error) {
-        <span class="_status-warning">{{ error.message }}</span>
-        } @else if (filmResource.isLoading()) {
-        <span class="_status-loading">Loading</span>
-        }
-      </li>
+        <!-- วนลูปผ่าน form field tree ของแต่ละ film URL -->
+        @let filmResource = filmFieldTree().metadata(filmResourceKey)!;
+        <!-- ดึง httpResource ที่เก็บไว้ใน metadata ของ field นี้ -->
+        <li>
+          @if (filmResource.hasValue()) {
+            <a [routerLink]="['films', filmResource.value().url | extractId]" [relativeTo]="moduleRoute()" class="app-cmp-link">
+              {{ filmResource.value().title }}
+            </a>
+          } @else if (filmResource.error(); as error) {
+            <span class="_status-warning">{{ error.message }}</span>
+          } @else if (filmResource.isLoading()) {
+            <span class="_status-loading">Loading</span>
+          }
+        </li>
       }
     </ul>
   </dd>
 
   <dt>Created</dt>
   <dd>{{ data().created | date }}</dd>
+  <!-- | date pipe format ISO date string เป็นวันที่ที่อ่านง่าย -->
 
   <dt>Edited</dt>
   <dd>{{ data().edited | date }}</dd>
 </dl>
+
 <hr />
+<!-- เส้นแบ่งล่าง -->

@@ -1,0 +1,116 @@
+<!-- Template ของ PeopleCreatePage -->
+<!-- form สร้าง Google Contact ใหม่: ชื่อ + emails + phone numbers -->
+
+<form (submit)="$event.preventDefault()" (submit)="save()">
+  <!-- ป้องกัน default submit และเรียก save() -->
+
+  <fieldset [disabled]="submitting()" class="_form-fieldset">
+    <!-- disable fieldset ทั้งหมดขณะ submitting (ป้องกัน double submit) -->
+
+    <!-- Given Name -->
+    <div class="_field-row">
+      <label for="givenName">Given Name*</label>
+      <!-- * = required field -->
+      <input id="givenName" type="text"
+        [value]="givenName()"
+        (input)="givenName.set($any($event.target).value)"
+        required />
+      <!-- [value] bind แบบ one-way จาก signal -->
+      <!-- (input) อัปเดต signal ทุกครั้งที่พิมพ์ -->
+      <!-- $any() cast เป็น any เพื่อ access .value ได้โดยไม่ TypeScript error -->
+    </div>
+
+    <!-- Family Name -->
+    <div class="_field-row">
+      <label for="familyName">Family Name</label>
+      <input id="familyName" type="text"
+        [value]="familyName()"
+        (input)="familyName.set($any($event.target).value)" />
+    </div>
+
+    <!-- Email Addresses (dynamic) -->
+    <div class="_section">
+      <button type="button" class="app-cmp-button app-cl-filled _add-btn" (click)="addEmail()">
+        <!-- ปุ่มเพิ่ม email entry ใหม่ -->
+        <i class="material-symbols-outlined">add</i>
+        Email
+      </button>
+
+      @for (email of emails(); track $index; let i = $index) {
+        <!-- วนลูปผ่าน emails array -->
+        <!-- track $index: ใช้ index เป็น tracking key (เพราะ object reference เปลี่ยน) -->
+        <!-- let i = $index: เก็บ index ใน variable i เพื่อส่งให้ handler -->
+
+        <div class="_dynamic-row">
+          <input type="text"
+            [value]="email.type"
+            (input)="updateEmailType(i, $event)"
+            placeholder="Type* e.g., home"
+            class="_type-input" />
+          <!-- input สำหรับ email type -->
+
+          <input type="email"
+            [value]="email.value"
+            (input)="updateEmailValue(i, $event)"
+            placeholder="Email*"
+            required
+            class="_value-input" />
+          <!-- input สำหรับ email address (type="email" ให้ browser validate format) -->
+
+          <button type="button" class="app-cmp-button app-cl-warn _remove-btn" (click)="removeEmail(i)">
+            <!-- ปุ่มลบ email entry นี้ -->
+            <i class="material-symbols-outlined">delete</i>
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Phone Numbers (dynamic) -->
+    <div class="_section">
+      <button type="button" class="app-cmp-button app-cl-filled _add-btn" (click)="addPhone()">
+        <i class="material-symbols-outlined">add</i>
+        Phone Number
+      </button>
+
+      @for (phone of phones(); track $index; let i = $index) {
+        <div class="_dynamic-row">
+          <input type="text"
+            [value]="phone.type"
+            (input)="updatePhoneType(i, $event)"
+            placeholder="Type* e.g., home"
+            class="_type-input" />
+
+          <input type="tel"
+            [value]="phone.value"
+            (input)="updatePhoneValue(i, $event)"
+            placeholder="Phone*"
+            required
+            class="_value-input" />
+          <!-- type="tel" ให้ mobile keyboard แสดง numpad -->
+
+          <button type="button" class="app-cmp-button app-cl-warn _remove-btn" (click)="removePhone(i)">
+            <i class="material-symbols-outlined">delete</i>
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (errorMessage(); as msg) {
+      <!-- แสดง error message ถ้ามี -->
+      <p class="_error-message">{{ msg }}</p>
+    }
+
+    <div class="_form-actions-bar">
+      <button type="submit" class="app-cmp-button app-cl-filled">
+        <i class="material-symbols-outlined">save</i>
+        Save
+      </button>
+      <button type="button" (click)="cancel()" class="app-cmp-button app-cl-warn">
+        <!-- cancel: navigate กลับ (canDeactivate guard จะถาม ถ้า dirty) -->
+        <i class="material-symbols-outlined">cancel</i>
+        Cancel
+      </button>
+    </div>
+
+  </fieldset>
+</form>
