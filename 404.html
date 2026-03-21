@@ -1,18 +1,38 @@
 <!doctype html>
+<!-- ประกาศว่านี่คือเอกสาร HTML5 มาตรฐาน ต้องมีทุก HTML file -->
+
 <html lang="en" data-beasties-container>
+<!-- เปิด tag html และกำหนดภาษาเป็น English เพื่อให้ screen reader และ SEO ทำงานถูกต้อง -->
 
 <head><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta charset="utf-8">
-  <title>Week11</title>
-  <base href="/2025-02-954447-001-lab-11-asynchronous-http-requesting-662110004/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <style>@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v316/kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOej.woff2) format('woff2');}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;}</style>
+  <!-- ส่วนหัวของเอกสาร ไม่แสดงผลบนหน้าจอ แต่มีข้อมูล metadata สำคัญ -->
 
-<style>:root{font-family:system-ui,sans-serif;font-size:16px;--light-primary-one:#7b61ff;--light-primary-two:#ff6fb5;--light-accent-one:#e6e0ff;--light-accent-two:#ffe0ef;--light-main-bg-clr:#f9f9f9;--light-sect-bg-clr:#f8f7ff;--light-pri-text:#150b21;--light-sec-text:#6b6685;--light-highlight:#4cd7a5;--dark-primary-one:#9f8cff;--dark-primary-two:#ff85c1;--dark-accent-one:#2a244d;--dark-accent-two:#402034;--dark-main-bg-clr:#150b21;--dark-sect-bg-clr:#1a1630;--dark-pri-text:#f9f9f9;--dark-sec-text:#cfcbea;--dark-highlight:#5be0b5;--error:#ff6b6b;--app-surface-clr:light-dark(#f9f9f9, #1f1b2e);--app-on-surface-clr:light-dark(#150b21, #f9f9f9);color-scheme:light dark;color:var(--dark-pri-text)}body{background-color:var(--app-surface-clr);color:var(--app-on-surface-clr);box-sizing:border-box}</style><link rel="stylesheet" href="styles-ACGNJPVI.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-ACGNJPVI.css"></noscript></head>
+  <meta charset="utf-8">
+  <!-- กำหนด character encoding เป็น UTF-8 รองรับภาษาไทยและภาษาต่างๆ ทั่วโลก -->
+
+  <title>Week11</title>
+  <!-- ชื่อที่แสดงบน tab ของ browser และ bookmark -->
+
+  <base href="/2025-02-954447-001-lab-11-asynchronous-http-requesting-662110004/">
+  <!-- กำหนด base URL สำหรับ Angular Router ให้ routing ทำงานจาก root path "/" -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ทำให้หน้าเว็บ responsive บนมือถือ width=device-width ให้กว้างเท่าหน้าจอ initial-scale=1 ไม่ zoom ตอนเปิด -->
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- กำหนด favicon (ไอคอนเล็กๆ บน tab) เป็นไฟล์ favicon.ico -->
+
+  <style>@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v321/kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOej.woff2) format('woff2');}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;}</style>
+  <!-- โหลด Material Symbols font จาก Google CDN เพื่อใช้ icon ต่างๆ เช่น rocket_launch, group, movie -->
+
+<style>:root{font-family:system-ui,sans-serif;font-size:16px;--light-primary-one:#7b61ff;--light-primary-two:#ff6fb5;--light-accent-one:#e6e0ff;--light-accent-two:#ffe0ef;--light-main-bg-clr:#f9f9f9;--light-sect-bg-clr:#f8f7ff;--light-pri-text:#150b21;--light-sec-text:#6b6685;--light-highlight:#4cd7a5;--dark-primary-one:#9f8cff;--dark-primary-two:#ff85c1;--dark-accent-one:#2a244d;--dark-accent-two:#402034;--dark-main-bg-clr:#150b21;--dark-sect-bg-clr:#1a1630;--dark-pri-text:#f9f9f9;--dark-sec-text:#cfcbea;--dark-highlight:#5be0b5;--error:#ff6b6b;--app-surface-clr:light-dark(#f9f9f9, #1f1b2e);--app-on-surface-clr:light-dark(#150b21, #f9f9f9);color-scheme:light dark;color:var(--dark-pri-text)}app-root{display:block}body{background-color:var(--app-surface-clr);color:var(--app-on-surface-clr);box-sizing:border-box;margin:0;padding:0}</style><link rel="stylesheet" href="styles-7NRBTYQD.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-7NRBTYQD.css"></noscript></head>
 
 <body>
+  <!-- เนื้อหาหลักของหน้าเว็บ -->
+
   <app-root></app-root>
-<link rel="modulepreload" href="chunk-AUUGTK3U.js"><script src="main-TBQ64JJY.js" type="module"></script></body>
+  <!-- Angular custom element - เป็น selector ของ component หลัก (App class) -->
+  <!-- Angular จะ render โปรแกรมทั้งหมดลงใน element นี้ -->
+<link rel="modulepreload" href="chunk-N4ZSEA5E.js"><link rel="modulepreload" href="chunk-O467W3NZ.js"><script src="main-EDJOGNTB.js" type="module"></script></body>
 
 </html>
