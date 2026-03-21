@@ -39,6 +39,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/2025-02-954447-001-lab-11-asynchronous-http-requesting-662110004/",
               "budgets": [
                 {
                   "type": "initial",
