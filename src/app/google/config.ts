@@ -29,8 +29,8 @@ export const googleOauthConfig: OauthClientConfiguration = {
   redirectUrl: isDevMode()
     ? 'http://localhost:4200/google/authorization'
     // development: redirect กลับ localhost
-    : 'https://camt-mmit.github.io/2025-02-954447-001-lab-11-asynchronous-http-requesting-mrpachara/google/authorization',
-    // production: redirect กลับ GitHub Pages URL
+    : 'https://camt-mmit.github.io/2025-02-954447-001-lab-11-asynchronous-http-requesting-662110004/google/authorization',
+    // production: redirect กลับ GitHub Pages URL ของตัวเอง (student ID: 662110004)
   // หลัง login Google จะ redirect กลับมาที่ URL นี้พร้อม authorization code
 };
 
